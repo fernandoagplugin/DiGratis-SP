@@ -50,6 +50,8 @@ DADOS_INICIAIS = [
         "latitude": -23.4578,
         "longitude": -46.6332,
         "transporte_proximo": "Metrô Tucuruvi + ônibus",
+        "horario_funcionamento": "Diariamente, consulte horários oficiais de abertura e fechamento",
+        "tipos_eventos": "Caminhada, trilhas, áreas verdes, convivência e lazer ao ar livre",
         "detalhes_gratuidade": "Entrada gratuita no parque; o acesso ao Núcleo Pedra Grande é cobrado à parte.",
         "link_mapa": "https://maps.google.com/?q=-23.4578,-46.6332",
     },
@@ -64,6 +66,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5050,
         "longitude": -46.6258,
         "transporte_proximo": "Metrô Carandiru",
+        "horario_funcionamento": "Diariamente (sujeito a horários específicos por área/setor)",
+        "tipos_eventos": "Áreas verdes, trilhas, quadras esportivas, convivência e atividades livres",
         "detalhes_gratuidade": "Acesso livre às áreas verdes, trilhas e quadras abertas.",
         "link_mapa": "https://maps.google.com/?q=-23.5050,-46.6258",
     },
@@ -78,6 +82,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5169,
         "longitude": -46.6056,
         "transporte_proximo": "Metrô Carandiru / Portuguesa-Tietê + ônibus",
+        "horario_funcionamento": "Diariamente (verifique horários de abertura e encerramento)",
+        "tipos_eventos": "Caminhada, áreas de convivência, gramados e lazer ao ar livre",
         "detalhes_gratuidade": "Entrada gratuita com áreas de convivência, caminhada e lazer.",
         "link_mapa": "https://maps.google.com/?q=-23.5169,-46.6056",
     },
@@ -92,6 +98,8 @@ DADOS_INICIAIS = [
         "latitude": -23.4486,
         "longitude": -46.6339,
         "transporte_proximo": "Metrô Tucuruvi + ônibus até o Horto",
+        "horario_funcionamento": "Dias e horários definidos pela concessão/parque (verifique antes de ir)",
+        "tipos_eventos": "Trilhas na mata atlântica, mirante Pedra Grande e caminhada ecológica",
         "detalhes_gratuidade": "Acesso pago (última referência ~R$ 50; consulte tarifa vigente e isenções).",
         "link_mapa": "https://maps.google.com/?q=-23.4486,-46.6339",
     },
@@ -106,6 +114,8 @@ DADOS_INICIAIS = [
         "latitude": -23.3842,
         "longitude": -46.5978,
         "transporte_proximo": "Terminal Tucuruvi + ônibus linha Águas Claras",
+        "horario_funcionamento": "Dias e horários específicos do núcleo (confira funcionamento vigente)",
+        "tipos_eventos": "Trilhas em área de preservação, contato com a natureza e caminhada",
         "detalhes_gratuidade": "Unidade da Cantareira; confira ingresso, agendamento e regras de visitação.",
         "link_mapa": "https://maps.google.com/?q=-23.3842,-46.5978",
     },
@@ -120,6 +130,8 @@ DADOS_INICIAIS = [
         "latitude": -23.4508,
         "longitude": -46.5847,
         "transporte_proximo": "Terminal Tucuruvi / Metrô Parada Inglesa + ônibus",
+        "horario_funcionamento": "Dias e horários específicos do núcleo (confira funcionamento vigente)",
+        "tipos_eventos": "Trilhas monitoradas/guiadas, áreas verdes e caminhada na serra",
         "detalhes_gratuidade": "Unidade da Cantareira; confira ingresso, agendamento e regras de visitação.",
         "link_mapa": "https://maps.google.com/?q=-23.4508,-46.5847",
     },
@@ -134,6 +146,8 @@ DADOS_INICIAIS = [
         "latitude": -23.4125,
         "longitude": -46.5889,
         "transporte_proximo": "Metrô Tucuruvi + ônibus linha Cabuçu",
+        "horario_funcionamento": "Dias e horários específicos do núcleo (confira funcionamento vigente)",
+        "tipos_eventos": "Trilhas, áreas arborizadas e passeios ao ar livre na região norte",
         "detalhes_gratuidade": "Unidade da Cantareira; confira ingresso, agendamento e regras de visitação.",
         "link_mapa": "https://maps.google.com/?q=-23.4125,-46.5889",
     },
@@ -148,6 +162,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5874,
         "longitude": -46.6576,
         "transporte_proximo": "Metrô Paraíso / AACD-Servidor",
+        "horario_funcionamento": "Diariamente (verifique horários por portão e equipamentos internos)",
+        "tipos_eventos": "Caminhada, corrida, bicicleta, gramados, convivência e eventos abertos",
         "detalhes_gratuidade": "Entrada gratuita todos os dias nas áreas abertas e trilhas.",
         "link_mapa": "https://maps.google.com/?q=-23.5874,-46.6576",
     },
@@ -162,6 +178,8 @@ DADOS_INICIAIS = [
         "latitude": -23.4958,
         "longitude": -46.5178,
         "transporte_proximo": "Estação Engenho Goulart (CPTM)",
+        "horario_funcionamento": "Diariamente (consulte horários vigentes de abertura e fechamento)",
+        "tipos_eventos": "Áreas de lazer, gramados, trilhas, piquenique e passeios ao ar livre",
         "detalhes_gratuidade": "Acesso gratuito às áreas de lazer, gramados e trilhas.",
         "link_mapa": "https://maps.google.com/?q=-23.4958,-46.5178",
     },
@@ -177,6 +195,8 @@ DADOS_INICIAIS = [
         "latitude": -23.4792,
         "longitude": -46.6667,
         "transporte_proximo": "Metrô Jardim São Paulo + ônibus",
+        "horario_funcionamento": "Terça a domingo (consulte horários de abertura e sessões)",
+        "tipos_eventos": "Peças teatrais, saraus, apresentações cênicas e encontros culturais",
         "detalhes_gratuidade": "Programação cultural e apresentações teatrais gratuitas.",
         "link_mapa": "https://maps.google.com/?q=-23.4792,-46.6667",
     },
@@ -191,6 +211,8 @@ DADOS_INICIAIS = [
         "latitude": -23.4656,
         "longitude": -46.5889,
         "transporte_proximo": "Terminal Tucuruvi + ônibus linha Jaçanã",
+        "horario_funcionamento": "Segunda a segunda (horários conforme atividade e programação da SME)",
+        "tipos_eventos": "Teatro, dança, música, oficinas culturais e apresentações comunitárias",
         "detalhes_gratuidade": "Atividades culturais e apresentações abertas à comunidade conforme programação da SME.",
         "link_mapa": "https://maps.google.com/?q=-23.4656,-46.5889",
     },
@@ -205,6 +227,8 @@ DADOS_INICIAIS = [
         "latitude": -23.4461,
         "longitude": -46.6056,
         "transporte_proximo": "Metrô Tucuruvi + ônibus linha Tremembé",
+        "horario_funcionamento": "Segunda a segunda (horários conforme atividade e programação da SME)",
+        "tipos_eventos": "Teatro, shows, contação de histórias e programação do Núcleo de Ação Cultural",
         "detalhes_gratuidade": "Programação cultural gratuita conforme agenda da unidade na rede CEU.",
         "link_mapa": "https://maps.google.com/?q=-23.4461,-46.6056",
     },
@@ -219,6 +243,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5389,
         "longitude": -46.5972,
         "transporte_proximo": "Metrô Belém",
+        "horario_funcionamento": "Conforme grade de cursos, oficinas e eventos (verifique site oficial)",
+        "tipos_eventos": "Teatro, música, dança, mostras artísticas e oficinas culturais",
         "detalhes_gratuidade": "Oficinas, apresentações e programação gratuita; consulte vagas e agenda no site oficial.",
         "link_mapa": "https://maps.google.com/?q=-23.5389,-46.5972",
     },
@@ -233,6 +259,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5047,
         "longitude": -46.4253,
         "transporte_proximo": "Estação Jardim Romano / Itaim Paulista (CPTM) + ônibus",
+        "horario_funcionamento": "Conforme programação cultural e atividades da unidade",
+        "tipos_eventos": "Teatro, dança, apresentações artísticas, biblioteca e oficinas",
         "detalhes_gratuidade": "Apresentações e atividades culturais gratuitas conforme programação da unidade.",
         "link_mapa": "https://maps.google.com/?q=-23.5047,-46.4253",
     },
@@ -247,6 +275,8 @@ DADOS_INICIAIS = [
         "latitude": -23.6119,
         "longitude": -46.5044,
         "transporte_proximo": "Monotrilho Vila União / Sapopemba + ônibus",
+        "horario_funcionamento": "Conforme agenda de eventos e oficinas da unidade",
+        "tipos_eventos": "Teatro, dança, mostras culturais, exposições e atividades formativas",
         "detalhes_gratuidade": "Programação cultural e mostras gratuitas; confira agenda e inscrições.",
         "link_mapa": "https://maps.google.com/?q=-23.6119,-46.5044",
     },
@@ -261,6 +291,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5011,
         "longitude": -46.3986,
         "transporte_proximo": "Estação Itaim Paulista (CPTM) + ônibus",
+        "horario_funcionamento": "Conforme grade de eventos e oficinas da unidade",
+        "tipos_eventos": "Teatro, dança, mostras artísticas, música e formação cultural",
         "detalhes_gratuidade": "Atividades culturais e apresentações gratuitas conforme agenda da Fábrica.",
         "link_mapa": "https://maps.google.com/?q=-23.5011,-46.3986",
     },
@@ -275,6 +307,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5958,
         "longitude": -46.4053,
         "transporte_proximo": "Terminal Cidade Tiradentes / Metrô Corinthians-Itaquera + ônibus",
+        "horario_funcionamento": "Conforme programação cultural e apresentações da unidade",
+        "tipos_eventos": "Teatro, dança, apresentações cênicas, oficinas e atividades comunitárias",
         "detalhes_gratuidade": "Apresentações e atividades gratuitas; verifique programação vigente.",
         "link_mapa": "https://maps.google.com/?q=-23.5958,-46.4053",
     },
@@ -289,6 +323,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5714,
         "longitude": -46.6392,
         "transporte_proximo": "Metrô Vergueiro",
+        "horario_funcionamento": "Terça a domingo (horários variam conforme sala e espetáculo)",
+        "tipos_eventos": "Espetáculos teatrais, montagens independentes, dança e música",
         "detalhes_gratuidade": "Peças e apresentações com retirada gratuita de ingressos.",
         "link_mapa": "https://maps.google.com/?q=-23.5714,-46.6392",
     },
@@ -303,6 +339,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5453,
         "longitude": -46.6386,
         "transporte_proximo": "Metrô Anhangabaú / República",
+        "horario_funcionamento": "Conforme programação de espetáculos e visitas guiadas",
+        "tipos_eventos": "Ópera, concertos, dança, apresentações especiais e visitas",
         "detalhes_gratuidade": "Apresentações abertas e ingressos populares em datas da programação.",
         "link_mapa": "https://maps.google.com/?q=-23.5453,-46.6386",
     },
@@ -317,6 +355,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5042,
         "longitude": -46.5356,
         "transporte_proximo": "Estação USP Leste / Ônibus da região",
+        "horario_funcionamento": "Conforme agenda de apresentações e ensaios/atividades",
+        "tipos_eventos": "Teatro, música, cultura popular, dança e eventos abertos",
         "detalhes_gratuidade": "Programação teatral gratuita ou a preços acessíveis conforme agenda.",
         "link_mapa": "https://maps.google.com/?q=-23.5042,-46.5356",
     },
@@ -332,6 +372,8 @@ DADOS_INICIAIS = [
         "latitude": -23.4656,
         "longitude": -46.5889,
         "transporte_proximo": "Terminal Tucuruvi + ônibus linha Jaçanã",
+        "horario_funcionamento": "Sessões conforme programação semanal do Circuito Spcine e do CEU",
+        "tipos_eventos": "Exibições de cinema nacional, animações, mostras e sessões comunitárias",
         "detalhes_gratuidade": "Exibições gratuitas de cinema no CEU conforme programação.",
         "link_mapa": "https://maps.google.com/?q=-23.4656,-46.5889",
     },
@@ -346,6 +388,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5047,
         "longitude": -46.5728,
         "transporte_proximo": "Metrô Tucuruvi / Portuguesa-Tietê + ônibus",
+        "horario_funcionamento": "Segunda a segunda (consulte horários de sessões e abertura da unidade)",
+        "tipos_eventos": "Exibições audiovisuais, cinema, cineclubes e atividades culturais",
         "detalhes_gratuidade": "Sessões e atividades culturais gratuitas conforme agenda da unidade.",
         "link_mapa": "https://maps.google.com/?q=-23.5047,-46.5728",
     },
@@ -360,6 +404,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5742,
         "longitude": -46.7361,
         "transporte_proximo": "Metrô Butantã + ônibus",
+        "horario_funcionamento": "Sessões conforme programação do Circuito Spcine e do CEU",
+        "tipos_eventos": "Mostras de cinema, longas, curtas e sessões abertas ao público",
         "detalhes_gratuidade": "Exibições gratuitas de cinema no CEU conforme programação.",
         "link_mapa": "https://maps.google.com/?q=-23.5742,-46.7361",
     },
@@ -374,6 +420,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5625,
         "longitude": -46.6667,
         "transporte_proximo": "Metrô Paulista / Consolação",
+        "horario_funcionamento": "Terça a domingo (consulte grade de sessões e bilheteria)",
+        "tipos_eventos": "Cinema autoral, festivais, mostras internacionais e debates",
         "detalhes_gratuidade": "Ingressos a preço popular para credenciados Sesc e público geral.",
         "link_mapa": "https://maps.google.com/?q=-23.5625,-46.6667",
     },
@@ -388,6 +436,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5714,
         "longitude": -46.6392,
         "transporte_proximo": "Metrô Vergueiro",
+        "horario_funcionamento": "Terça a domingo (consulte horários das sessões no CCSP/Spcine)",
+        "tipos_eventos": "Sessões de cinema, retrospectivas, documentários e mostras temáticas",
         "detalhes_gratuidade": "Sessões gratuitas do Circuito Spcine mediante retirada de ingresso.",
         "link_mapa": "https://maps.google.com/?q=-23.5714,-46.6392",
     },
@@ -403,6 +453,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5056,
         "longitude": -46.6283,
         "transporte_proximo": "Metrô Santana",
+        "horario_funcionamento": "Terça a domingo (confira horários de abertura e atividades)",
+        "tipos_eventos": "Práticas corporais, alongamento, recreação, esportes e convivência",
         "detalhes_gratuidade": "Áreas de convivência e atividades físicas livres conforme agenda.",
         "link_mapa": "https://maps.google.com/?q=-23.5056,-46.6283",
     },
@@ -417,6 +469,8 @@ DADOS_INICIAIS = [
         "latitude": -23.4656,
         "longitude": -46.5889,
         "transporte_proximo": "Terminal Tucuruvi + ônibus linha Jaçanã",
+        "horario_funcionamento": "Segunda a segunda (horários por modalidade e uso livre)",
+        "tipos_eventos": "Quadras, caminhada/corrida, condicionamento físico, artes marciais e piscina",
         "detalhes_gratuidade": "Práticas esportivas e lazer; verifique regras de uso livre, inscrições e piscina.",
         "link_mapa": "https://maps.google.com/?q=-23.4656,-46.5889",
     },
@@ -431,6 +485,8 @@ DADOS_INICIAIS = [
         "latitude": -23.4461,
         "longitude": -46.6056,
         "transporte_proximo": "Metrô Tucuruvi + ônibus linha Tremembé",
+        "horario_funcionamento": "Segunda a segunda (horários por modalidade e agenda da unidade)",
+        "tipos_eventos": "Modalidades coletivas, ginástica, caminhada, esportes e lazer comunitário",
         "detalhes_gratuidade": "Modalidades esportivas e espaços comunitários; consulte horários e inscrições.",
         "link_mapa": "https://maps.google.com/?q=-23.4461,-46.6056",
     },
@@ -445,6 +501,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5466,
         "longitude": -46.7219,
         "transporte_proximo": "Estação Villa-Lobos–Jaguaré (CPTM)",
+        "horario_funcionamento": "Diariamente (consulte horários vigentes de abertura e fechamento)",
+        "tipos_eventos": "Caminhada, corrida, alongamento, aparelhos ao ar livre e lazer",
         "detalhes_gratuidade": "Pistas, áreas ao ar livre e aparelhos de ginástica gratuitos.",
         "link_mapa": "https://maps.google.com/?q=-23.5466,-46.7219",
     },
@@ -460,6 +518,8 @@ DADOS_INICIAIS = [
         "latitude": -23.4979,
         "longitude": -46.6264,
         "transporte_proximo": "Metrô Santana",
+        "horario_funcionamento": "Segunda a sexta (e fins de semana conforme unidade; confira horários)",
+        "tipos_eventos": "Refeições completas (café da manhã, almoço e jantar conforme operação)",
         "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço; gratuidade para pessoas em situação de rua).",
         "link_mapa": "https://maps.google.com/?q=-23.4979,-46.6264",
     },
@@ -474,6 +534,8 @@ DADOS_INICIAIS = [
         "latitude": -23.4797,
         "longitude": -46.6033,
         "transporte_proximo": "Metrô Tucuruvi",
+        "horario_funcionamento": "Horários por refeição conforme operação da unidade (verifique antes de ir)",
+        "tipos_eventos": "Refeições a preço popular para o público geral",
         "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço; gratuidade para pessoas em situação de rua).",
         "link_mapa": "https://maps.google.com/?q=-23.4797,-46.6033",
     },
@@ -488,6 +550,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5435,
         "longitude": -46.6315,
         "transporte_proximo": "Metrô São Bento / Luz",
+        "horario_funcionamento": "Horários por refeição conforme operação da unidade (verifique antes de ir)",
+        "tipos_eventos": "Refeições a preço popular na região central",
         "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço; gratuidade para pessoas em situação de rua).",
         "link_mapa": "https://maps.google.com/?q=-23.5435,-46.6315",
     },
@@ -502,6 +566,8 @@ DADOS_INICIAIS = [
         "latitude": -23.5419,
         "longitude": -46.6292,
         "transporte_proximo": "Metrô São Bento / Luz",
+        "horario_funcionamento": "Segunda a sábado e domingos/feriados (consulte horários vigentes)",
+        "tipos_eventos": "Lanches, restaurantes, boxes de gastronomia e passeio gastronômico",
         "detalhes_gratuidade": "Entrada gratuita para passeio; lanches e refeições pagos no local.",
         "link_mapa": "https://maps.google.com/?q=-23.5419,-46.6292",
     },
@@ -520,17 +586,35 @@ def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 @st.cache_data
 def carregar_atracoes() -> pd.DataFrame:
+    df_base = pd.DataFrame(DADOS_INICIAIS)
     csv_path = Path("data/seed_atracoes.csv")
     if csv_path.exists():
-        df = pd.read_csv(csv_path)
+        df_csv = pd.read_csv(csv_path)
+        df = pd.concat([df_csv, df_base], ignore_index=True)
+        if "id" in df.columns:
+            df = df.drop_duplicates(subset=["id"], keep="last")
+        df = df.drop_duplicates(subset=["nome", "endereco"], keep="last")
     else:
-        df = pd.DataFrame(DADOS_INICIAIS)
-    for col in ["endereco", "bairro", "zona", "transporte_proximo", "detalhes_gratuidade", "link_mapa"]:
+        df = df_base
+
+    for col in [
+        "endereco",
+        "bairro",
+        "zona",
+        "transporte_proximo",
+        "horario_funcionamento",
+        "tipos_eventos",
+        "detalhes_gratuidade",
+        "link_mapa",
+    ]:
         if col not in df.columns:
             df[col] = ""
+        else:
+            df[col] = df[col].fillna("")
+
     df["latitude"] = pd.to_numeric(df["latitude"], errors="coerce")
     df["longitude"] = pd.to_numeric(df["longitude"], errors="coerce")
-    return df.dropna(subset=["latitude", "longitude"])
+    return df.dropna(subset=["latitude", "longitude"]).reset_index(drop=True)
 
 
 def render_tela_abertura():
@@ -691,7 +775,14 @@ st.markdown(
         border-left: 5px solid #16A34A;
         border-radius: 16px;
         padding: 14px 15px;
-        margin-bottom: 12px;
+        margin-bottom: 8px;
+      }
+      .painel-detalhe {
+        background: #F8FAF9;
+        border: 1px solid #BBF7D0;
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 14px;
       }
       .badge-gratis {
         display: inline-block;
@@ -712,6 +803,18 @@ st.markdown(
         padding: 3px 10px;
         border-radius: 999px;
       }
+      .btn-mapa-externo {
+        display: block;
+        text-align: center;
+        background: #15803D;
+        color: #FFFFFF !important;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 12px 14px;
+        border-radius: 14px;
+        margin-top: 8px;
+        margin-bottom: 10px;
+      }
     </style>
     """,
     unsafe_allow_html=True,
@@ -725,6 +828,8 @@ if "precos_selecionados" not in st.session_state:
     st.session_state.precos_selecionados = ["Evento Gratuito"]
 if "temas_selecionados" not in st.session_state:
     st.session_state.temas_selecionados = ["Parques", "Teatro"]
+if "local_selecionado" not in st.session_state:
+    st.session_state.local_selecionado = None
 
 if st.session_state.tela == "abertura":
     st.markdown(
@@ -805,6 +910,57 @@ elif st.session_state.tela == "temas":
             st.session_state.tela = "resultados"
             st.rerun()
 
+elif st.session_state.tela == "detalhes":
+    loc = st.session_state.local_selecionado
+    if not loc:
+        st.session_state.tela = "resultados"
+        st.rerun()
+
+    badge_cls = "badge-gratis" if loc.get("faixa_preco") == "Evento Gratuito" else "badge-pago"
+    endereco_txt = f" — {loc['endereco']}" if str(loc.get("endereco", "")).strip() else ""
+    horario_txt = str(loc.get("horario_funcionamento", "")).strip() or "Consulte horários vigentes da unidade"
+    eventos_txt = str(loc.get("tipos_eventos", "")).strip() or "Atividades culturais, lazer e convivência"
+    gratuidade_txt = str(loc.get("detalhes_gratuidade", "")).strip() or "Consulte condições de acesso"
+    transporte_txt = str(loc.get("transporte_proximo", "")).strip() or "Consulte linhas de transporte próximas"
+    dist_txt = f"{float(loc.get('distancia_km', 0.0)):.1f} km"
+
+    st.markdown(
+        f"""
+        <div class="painel-detalhe">
+          <span class="{badge_cls}">{loc.get('faixa_preco', '')}</span>
+          <div style="font-size:1.25rem;font-weight:800;margin-top:8px;">{loc.get('nome', '')}</div>
+          <div style="font-size:0.88rem;color:#374151;margin-top:4px;">
+            📍 <b>{loc.get('bairro', '')}</b> ({loc.get('zona', '')}){endereco_txt} • <b>{dist_txt}</b>
+          </div>
+          <hr style="border:none;border-top:1px solid #DCFCE7;margin:12px 0;">
+          <div style="font-size:0.88rem;margin-bottom:8px;">
+            <b>🕒 Horário de abertura e fechamento:</b><br>{horario_txt}
+          </div>
+          <div style="font-size:0.88rem;margin-bottom:8px;">
+            <b>🎭 Tipo de eventos e atividades disponíveis:</b><br>{eventos_txt}
+          </div>
+          <div style="font-size:0.88rem;margin-bottom:8px;">
+            <b>🎟️ Regras de acesso / gratuidade:</b><br>{gratuidade_txt}
+          </div>
+          <div style="font-size:0.88rem;">
+            <b>🚇 Transporte próximo:</b><br>{transporte_txt}
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    link_mapa = str(loc.get("link_mapa", "")).strip()
+    if link_mapa.startswith("http"):
+        st.markdown(
+            f'<a href="{link_mapa}" target="_blank" class="btn-mapa-externo">🗺️ Abrir no Google Maps →</a>',
+            unsafe_allow_html=True,
+        )
+
+    if st.button("⬅️ Voltar para os resultados", use_container_width=True):
+        st.session_state.tela = "resultados"
+        st.rerun()
+
 else:
     lat_user, lon_user = st.session_state.get("coords_usuario", (-23.5505, -46.6333))
     ref_nome = st.session_state.get("ref_nome", "Todas as regiões")
@@ -849,18 +1005,9 @@ else:
             st.info(f"Nenhuma opção de **{tema}** encontrada para esse filtro.")
             continue
 
-        for _, row in df_tema.iterrows():
+        for idx, (_, row) in enumerate(df_tema.iterrows()):
             badge_cls = "badge-gratis" if row["faixa_preco"] == "Evento Gratuito" else "badge-pago"
             endereco_txt = f" • {row['endereco']}" if str(row.get("endereco", "")).strip() else ""
-            link_mapa = str(row.get("link_mapa", "")).strip()
-            mapa_html = ""
-            if link_mapa.startswith("http"):
-                mapa_html = (
-                    '<div style="margin-top:8px;">'
-                    f'<a href="{link_mapa}" target="_blank" '
-                    'style="color:#15803D;font-weight:700;text-decoration:none;">'
-                    "Abrir no Google Maps →</a></div>"
-                )
 
             st.markdown(
                 f"""
@@ -876,11 +1023,21 @@ else:
                   <div style="font-size:0.84rem;color:#14532D;margin-top:6px;">
                     ℹ️ {row['detalhes_gratuidade']}
                   </div>
-                  {mapa_html}
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
+
+            if st.button(
+                "📋 Ver horários, eventos e mapa →",
+                key=f"btn_detalhe_{tema}_{row.get('id', idx)}_{idx}",
+                use_container_width=True,
+            ):
+                st.session_state.local_selecionado = row.to_dict()
+                st.session_state.tela = "detalhes"
+                st.rerun()
+
+            st.write("")
 
     if st.button("🔄 Nova Busca", use_container_width=True):
         st.session_state.tela = "precos"

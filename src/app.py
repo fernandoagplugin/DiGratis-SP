@@ -224,7 +224,7 @@ def render_tela_abertura():
           padding: 16px;
         }
         svg {
-          width: min(310px, 82vw);
+          width: min(320px, 84vw);
           height: auto;
           overflow: visible;
         }
@@ -236,7 +236,7 @@ def render_tela_abertura():
           stroke-linejoin: round;
           stroke-dasharray: 1350;
           stroke-dashoffset: 1350;
-          animation: drawOutline 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: drawOutline 2.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         @keyframes drawOutline {
           to { stroke-dashoffset: 0; }
@@ -253,25 +253,23 @@ def render_tela_abertura():
           stroke-linecap: round;
           stroke-linejoin: round;
         }
-        .icon-bubble {
+        .icon-anim {
           opacity: 0;
-          transform-box: fill-box;
-          transform-origin: center;
-          animation: popBubble 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+          animation: popBubble 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
-        .b1 { animation-delay: 1.75s; }
-        .b2 { animation-delay: 2.05s; }
-        .b3 { animation-delay: 2.35s; }
-        .b4 { animation-delay: 2.65s; }
-        .b5 { animation-delay: 2.95s; }
+        .b1 { animation-delay: 1.65s; }
+        .b2 { animation-delay: 1.95s; }
+        .b3 { animation-delay: 2.25s; }
+        .b4 { animation-delay: 2.55s; }
+        .b5 { animation-delay: 2.85s; }
         @keyframes popBubble {
           0% {
             opacity: 0;
-            transform: translateY(10px) scale(0.55);
+            transform: scale(0.5);
           }
           100% {
             opacity: 1;
-            transform: translateY(0px) scale(1);
+            transform: scale(1);
           }
         }
         .brand-title {
@@ -280,7 +278,7 @@ def render_tela_abertura():
           letter-spacing: -0.03em;
           color: #15803D;
           opacity: 0;
-          animation: fadeTitle 0.7s ease-out 3.3s forwards;
+          animation: fadeTitle 0.7s ease-out 3.25s forwards;
         }
         .brand-title span {
           background-color: #DCFCE7;
@@ -296,7 +294,7 @@ def render_tela_abertura():
           color: #4B5563;
           text-align: center;
           opacity: 0;
-          animation: fadeTitle 0.7s ease-out 3.6s forwards;
+          animation: fadeTitle 0.7s ease-out 3.55s forwards;
         }
         @keyframes fadeTitle {
           from { opacity: 0; transform: translateY(8px); }
@@ -307,37 +305,58 @@ def render_tela_abertura():
     <body>
       <div class="splash-screen">
         <svg viewBox="0 0 380 410" xmlns="http://www.w3.org/2000/svg">
-          <g class="icon-bubble b1" transform="translate(46, 178)">
-            <circle class="bubble-circle" cx="0" cy="0" r="24" />
-            <path class="icon-line" d="M -8 -9 V -2 C -8 1 -4 1 -4 -2 V -9 M -6 -9 V 10" />
-            <path class="icon-line" d="M 6 10 V -9 C 10 -9 10 0 6 1" />
+          <!-- 1. POLEGAR (Alimentação: garfo e faca) — fora e acima do polegar -->
+          <g transform="translate(42, 168)">
+            <g class="icon-anim b1">
+              <circle class="bubble-circle" cx="0" cy="0" r="23" />
+              <path class="icon-line" d="M -8 -9 V -2 C -8 1 -4 1 -4 -2 V -9 M -6 -9 V 10" />
+              <path class="icon-line" d="M 6 10 V -9 C 10 -9 10 0 6 1" />
+            </g>
           </g>
-          <g class="icon-bubble b2" transform="translate(108, 72)">
-            <circle class="bubble-circle" cx="0" cy="0" r="24" />
-            <path class="icon-line" d="M 0 -11 C -7 -11 -10 -6 -8 -1 C -12 2 -10 7 -4 7 H 4 C 10 7 12 2 8 -1 C 10 -6 7 -11 0 -11 Z" />
-            <path class="icon-line" d="M 0 7 V 12 M -4 12 H 4" />
+
+          <!-- 2. INDICADOR (Parques: árvore) — fora e acima do indicador -->
+          <g transform="translate(106, 68)">
+            <g class="icon-anim b2">
+              <circle class="bubble-circle" cx="0" cy="0" r="23" />
+              <path class="icon-line" d="M 0 -11 C -7 -11 -10 -6 -8 -1 C -12 2 -10 7 -4 7 H 4 C 10 7 12 2 8 -1 C 10 -6 7 -11 0 -11 Z" />
+              <path class="icon-line" d="M 0 7 V 12 M -4 12 H 4" />
+            </g>
           </g>
-          <g class="icon-bubble b3" transform="translate(190, 34)">
-            <circle class="bubble-circle" cx="0" cy="0" r="24" />
-            <path class="icon-line" d="M -9 -9 C -3 -11 3 -11 9 -9 V 1 C 9 8 0 12 0 12 C 0 12 -9 8 -9 1 Z" />
-            <path class="icon-line" d="M -4.5 -3 Q -3 -5.5 -1.5 -3 M 1.5 -3 Q 3 -5.5 4.5 -3" />
-            <path class="icon-line" d="M -4 3 Q 0 7 4 3" />
+
+          <!-- 3. MÉDIO (Teatro: máscara) — fora e acima do dedo médio -->
+          <g transform="translate(189, 32)">
+            <g class="icon-anim b3">
+              <circle class="bubble-circle" cx="0" cy="0" r="23" />
+              <path class="icon-line" d="M -9 -9 C -3 -11 3 -11 9 -9 V 1 C 9 8 0 12 0 12 C 0 12 -9 8 -9 1 Z" />
+              <path class="icon-line" d="M -4.5 -3 Q -3 -5.5 -1.5 -3 M 1.5 -3 Q 3 -5.5 4.5 -3" />
+              <path class="icon-line" d="M -4 3 Q 0 7 4 3" />
+            </g>
           </g>
-          <g class="icon-bubble b4" transform="translate(274, 68)">
-            <circle class="bubble-circle" cx="0" cy="0" r="24" />
-            <rect class="icon-line" x="-10" y="-7" width="20" height="16" rx="2" />
-            <line class="icon-line" x1="-10" y1="-2" x2="10" y2="-2" />
-            <line class="icon-line" x1="-5" y1="-7" x2="-2" y2="-2" />
-            <line class="icon-line" x1="2" y1="-7" x2="5" y2="-2" />
+
+          <!-- 4. ANELAR (Cinema: claquete) — fora e acima do anelar -->
+          <g transform="translate(274, 68)">
+            <g class="icon-anim b4">
+              <circle class="bubble-circle" cx="0" cy="0" r="23" />
+              <rect class="icon-line" x="-10" y="-7" width="20" height="16" rx="2" />
+              <line class="icon-line" x1="-10" y1="-2" x2="10" y2="-2" />
+              <line class="icon-line" x1="-5" y1="-7" x2="-2" y2="-2" />
+              <line class="icon-line" x1="2" y1="-7" x2="5" y2="-2" />
+            </g>
           </g>
-          <g class="icon-bubble b5" transform="translate(342, 146)">
-            <circle class="bubble-circle" cx="0" cy="0" r="24" />
-            <line class="icon-line" x1="-7" y1="0" x2="7" y2="0" />
-            <rect class="icon-line" x="-10" y="-6" width="3.5" height="12" rx="1" />
-            <line class="icon-line" x1="-13" y1="-3.5" x2="-13" y2="3.5" />
-            <rect class="icon-line" x="6.5" y="-6" width="3.5" height="12" rx="1" />
-            <line class="icon-line" x1="13" y1="-3.5" x2="13" y2="3.5" />
+
+          <!-- 5. MÍNIMO (Exercício: halter) — fora e acima do mínimo -->
+          <g transform="translate(342, 144)">
+            <g class="icon-anim b5">
+              <circle class="bubble-circle" cx="0" cy="0" r="23" />
+              <line class="icon-line" x1="-7" y1="0" x2="7" y2="0" />
+              <rect class="icon-line" x="-10" y="-6" width="3.5" height="12" rx="1" />
+              <line class="icon-line" x1="-13" y1="-3.5" x2="-13" y2="3.5" />
+              <rect class="icon-line" x="6.5" y="-6" width="3.5" height="12" rx="1" />
+              <line class="icon-line" x1="13" y1="-3.5" x2="13" y2="3.5" />
+            </g>
           </g>
+
+          <!-- CONTORNO VERDE DA MÃO -->
           <path class="hand-outline" d="
             M 142 386
             C 142 356, 136 330, 120 310
@@ -487,7 +506,7 @@ if st.session_state.tela == "abertura":
 st.markdown('<div class="topo-marca">DiGratis <span>SP</span></div>', unsafe_allow_html=True)
 df_atracoes = carregar_atracoes()
 
-# TELA 2: Seleção de faixa de preço (botões largos estilo app mobile)
+# TELA 2: Seleção de faixa de preço
 if st.session_state.tela == "precos":
     st.markdown("### 1. Escolha uma ou mais opções de valor")
     st.caption("Você pode marcar 1, 2 ou todas as opções abaixo.")
@@ -531,65 +550,4 @@ elif st.session_state.tela == "temas":
     st.session_state.ref_nome = ref_escolhida
 
     c1, c2 = st.columns(2)
-    if c1.button("⬅️ Voltar", use_container_width=True):
-        st.session_state.tela = "precos"
-        st.rerun()
-
-    if c2.button("Buscar 🔍", type="primary", use_container_width=True):
-        if not selecionados:
-            st.warning("Selecione pelo menos um tema para buscar.")
-        else:
-            st.session_state.tela = "resultados"
-            st.rerun()
-
-# TELA 4: Resultados agrupados pela ordem dos temas e ordenados por proximidade
-else:
-    lat_user, lon_user = st.session_state.get("coords_usuario", (-23.5505, -46.6333))
-    ref_nome = st.session_state.get("ref_nome", "Centro / Sé")
-
-    st.markdown(f"### 3. Perto de **{ref_nome}**")
-    st.caption(f"Faixas: {', '.join(st.session_state.precos_selecionados)}")
-
-    filtrado = df_atracoes[df_atracoes["faixa_preco"].isin(st.session_state.precos_selecionados)].copy()
-    filtrado["distancia_km"] = filtrado.apply(
-        lambda r: haversine_km(lat_user, lon_user, r["latitude"], r["longitude"]),
-        axis=1,
-    )
-
-    for tema in st.session_state.temas_selecionados:
-        st.markdown(f"#### 📌 {tema}")
-        df_tema = filtrado[filtrado["tema"] == tema].sort_values("distancia_km", ascending=True)
-
-        if df_tema.empty:
-            st.info(f"Nenhuma opção de **{tema}** encontrada para as faixas de preço selecionadas.")
-            continue
-
-        for _, row in df_tema.iterrows():
-            badge_cls = "badge-gratis" if row["faixa_preco"] == "Evento Gratuito" else "badge-pago"
-            st.markdown(
-                f"""
-                <div class="card-atracao">
-                  <span class="{badge_cls}">{row['faixa_preco']}</span>
-                  <div style="font-size:1.05rem;font-weight:800;margin-top:6px;">{row['nome']}</div>
-                  <div style="font-size:0.86rem;color:#374151;margin-top:2px;">
-                    📍 {row['bairro']} ({row['zona']}) • <b>{row['distancia_km']:.1f} km</b> de distância
-                  </div>
-                  <div style="font-size:0.84rem;color:#4B5563;margin-top:4px;">
-                    🚇 {row['transporte_proximo']}
-                  </div>
-                  <div style="font-size:0.84rem;color:#14532D;margin-top:6px;">
-                    ℹ️ {row['detalhes_gratuidade']}
-                  </div>
-                  <div style="margin-top:8px;">
-                    <a href="{row['link_mapa']}" target="_blank" style="color:#15803D;font-weight:700;text-decoration:none;">
-                      Abrir no Google Maps →
-                    </a>
-                  </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-    if st.button("🔄 Nova Busca", use_container_width=True):
-        st.session_state.tela = "precos"
-        st.rerun()
+    if c1.button("

@@ -38,7 +38,6 @@ REFERENCIAS_SP = {
 }
 
 DADOS_INICIAIS = [
-    # --- PARQUES (ZONA NORTE) ---
     {
         "id": 2,
         "nome": "Horto Florestal (Parque Estadual Alberto Löfgren)",
@@ -137,7 +136,6 @@ DADOS_INICIAIS = [
         "detalhes_gratuidade": "Entrada gratuita com áreas de convivência, caminhada e lazer.",
         "link_mapa": "https://maps.google.com/?q=-23.5169,-46.6056",
     },
-    # --- PARQUES (OUTRAS ZONAS) ---
     {
         "id": 1,
         "nome": "Parque Ibirapuera",
@@ -166,7 +164,6 @@ DADOS_INICIAIS = [
         "detalhes_gratuidade": "Acesso gratuito às áreas de lazer, gramados e trilhas.",
         "link_mapa": "https://maps.google.com/?q=-23.4958,-46.5178",
     },
-    # --- TEATRO ---
     {
         "id": 21,
         "nome": "Centro Cultural da Juventude (CCJ) — Teatro",
@@ -223,7 +220,6 @@ DADOS_INICIAIS = [
         "detalhes_gratuidade": "Programação teatral gratuita ou a preços acessíveis conforme agenda.",
         "link_mapa": "https://maps.google.com/?q=-23.5042,-46.5356",
     },
-    # --- CINEMA ---
     {
         "id": 22,
         "nome": "Spcine — CEU Jaçanã",
@@ -280,7 +276,6 @@ DADOS_INICIAIS = [
         "detalhes_gratuidade": "Exibições gratuitas de cinema no CEU conforme programação.",
         "link_mapa": "https://maps.google.com/?q=-23.5742,-46.7361",
     },
-    # --- EXERCÍCIO ---
     {
         "id": 7,
         "nome": "Sesc Santana",
@@ -309,7 +304,6 @@ DADOS_INICIAIS = [
         "detalhes_gratuidade": "Pistas, áreas ao ar livre e aparelhos de ginástica gratuitos.",
         "link_mapa": "https://maps.google.com/?q=-23.5466,-46.7219",
     },
-    # --- ALIMENTAÇÃO ---
     {
         "id": 10,
         "nome": "Bom Prato — Unidade Santana",
@@ -346,4 +340,76 @@ DADOS_INICIAIS = [
         "endereco": "Rua 25 de Março, 166",
         "bairro": "Centro",
         "zona": "Centro",
-        "latitude": -23.543
+        "latitude": -23.5435,
+        "longitude": -46.6315,
+        "transporte_proximo": "Metrô São Bento / Luz",
+        "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço; gratuidade para pessoas em situação de rua).",
+        "link_mapa": "https://maps.google.com/?q=-23.5435,-46.6315",
+    },
+    {
+        "id": 9,
+        "nome": "Mercado Municipal de São Paulo (Mercadão)",
+        "tema": "Alimentação",
+        "faixa_preco": "Preço Normal",
+        "endereco": "Rua da Cantareira, 306",
+        "bairro": "Centro Histórico",
+        "zona": "Centro",
+        "latitude": -23.5419,
+        "longitude": -46.6292,
+        "transporte_proximo": "Metrô São Bento / Luz",
+        "detalhes_gratuidade": "Entrada gratuita para passeio; lanches e refeições pagos no local.",
+        "link_mapa": "https://maps.google.com/?q=-23.5419,-46.6292",
+    },
+]
+
+
+def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    raio_terra_km = 6371.0
+    p1 = math.radians(lat1)
+    p2 = math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * raio_terra_km * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+
+@st.cache_data
+def carregar_atracoes() -> pd.DataFrame:
+    csv_path = Path("data/seed_atracoes.csv")
+    if csv_path.exists():
+        df = pd.read_csv(csv_path)
+    else:
+        df = pd.DataFrame(DADOS_INICIAIS)
+    for col in ["endereco", "bairro", "zona", "transporte_proximo", "detalhes_gratuidade", "link_mapa"]:
+        if col not in df.columns:
+            df[col] = ""
+    df["latitude"] = pd.to_numeric(df["latitude"], errors="coerce")
+    df["longitude"] = pd.to_numeric(df["longitude"], errors="coerce")
+    return df.dropna(subset=["latitude", "longitude"])
+
+
+def render_tela_abertura():
+    linhas_html = [
+        "<!DOCTYPE html>",
+        "<html lang='pt-BR'>",
+        "<head>",
+        "<meta charset='UTF-8' />",
+        "<link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap' rel='stylesheet'>",
+        "<style>",
+        "* { box-sizing: border-box; margin: 0; padding: 0; }",
+        "html, body { width: 100%; height: 100%; background-color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; color: #14532D; display: flex; align-items: center; justify-content: center; overflow: hidden; }",
+        ".splash-screen { width: 100%; height: 100%; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; }",
+        "svg { width: min(320px, 84vw); height: auto; overflow: visible; }",
+        ".hand-outline { fill: none; stroke: #16A34A; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1350; stroke-dashoffset: 1350; animation: drawOutline 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }",
+        "@keyframes drawOutline { to { stroke-dashoffset: 0; } }",
+        ".bubble-circle { fill: #FFFFFF; stroke: #16A34A; stroke-width: 2.6; }",
+        ".icon-line { fill: none; stroke: #15803D; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }",
+        ".icon-anim { opacity: 0; animation: popBubble 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }",
+        ".b1 { animation-delay: 2.3s; }",
+        ".b2 { animation-delay: 2.7s; }",
+        ".b3 { animation-delay: 3.1s; }",
+        ".b4 { animation-delay: 3.5s; }",
+        ".b5 { animation-delay: 3.9s; }",
+        "@keyframes popBubble { 0% { opacity: 0; transform: scale(0.5); } 100% { opacity: 1; transform: scale(1); } }",
+        ".brand-title { font-size: clamp(1.9rem, 6vw, 2.3rem); font-weight: 800; letter-spacing: -0.03em; color: #15803D; opacity: 0; animation: fadeTitle 0.9s ease-out 4.4s forwards; }",
+        ".brand-title span { background-color: #DCFCE7; color: #15803D; padding: 3px 11px; border-radius: 999

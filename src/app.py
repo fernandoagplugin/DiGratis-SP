@@ -411,4 +411,49 @@ else:
     lat_user, lon_user = st.session_state.get("coords_usuario", (-23.5505, -46.6333))
     ref_nome = st.session_state.get("ref_nome", "Centro / Sé")
 
-    st.markdown(f"### 3
+    st.markdown(f"### 3. Perto de **{ref_nome}**")
+    st.caption(f"Faixas: {', '.join(st.session_state.precos_selecionados)}")
+
+    filtrado = df_atracoes[df_atracoes["faixa_preco"].isin(st.session_state.precos_selecionados)].copy()
+    filtrado["distancia_km"] = filtrado.apply(
+        lambda r: haversine_km(lat_user, lon_user, r["latitude"], r["longitude"]),
+        axis=1,
+    )
+
+    for tema in st.session_state.temas_selecionados:
+        st.markdown(f"#### 📌 {tema}")
+        df_tema = filtrado[filtrado["tema"] == tema].sort_values("distancia_km", ascending=True)
+
+        if df_tema.empty:
+            st.info(f"Nenhuma opção de **{tema}** encontrada para as faixas de preço selecionadas.")
+            continue
+
+        for _, row in df_tema.iterrows():
+            badge_cls = "badge-gratis" if row["faixa_preco"] == "Evento Gratuito" else "badge-pago"
+            st.markdown(
+                f"""
+                <div class="card-atracao">
+                  <span class="{badge_cls}">{row['faixa_preco']}</span>
+                  <div style="font-size:1.05rem;font-weight:800;margin-top:6px;">{row['nome']}</div>
+                  <div style="font-size:0.86rem;color:#374151;margin-top:2px;">
+                    📍 {row['bairro']} ({row['zona']}) • <b>{row['distancia_km']:.1f} km</b> de distância
+                  </div>
+                  <div style="font-size:0.84rem;color:#4B5563;margin-top:4px;">
+                    🚇 {row['transporte_proximo']}
+                  </div>
+                  <div style="font-size:0.84rem;color:#14532D;margin-top:6px;">
+                    ℹ️ {row['detalhes_gratuidade']}
+                  </div>
+                  <div style="margin-top:8px;">
+                    <a href="{row['link_mapa']}" target="_blank" style="color:#15803D;font-weight:700;text-decoration:none;">
+                      Abrir no Google Maps →
+                    </a>
+                  </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    if st.button("🔄 Nova Busca", use_container_width=True):
+        st.session_state.tela = "precos"
+        st.rerun()

@@ -1,6 +1,8 @@
 import math
 from pathlib import Path
+import re
 import time
+import unicodedata
 import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
@@ -27,14 +29,14 @@ FAIXAS_PRECO = [
 ]
 
 REFERENCIAS_SP = {
-    "Todas as regiões": (-23.5505, -46.6333),
-    "Centro / Sé": (-23.5505, -46.6333),
-    "Paulista / Consolação": (-23.5614, -46.6559),
-    "Vila Mariana / Ibirapuera": (-23.5874, -46.6576),
-    "Santana / Zona Norte": (-23.5056, -46.6283),
-    "Tatuapé / Zona Leste": (-23.5403, -46.5762),
-    "Pinheiros / Zona Oeste": (-23.5666, -46.6914),
-    "Santo Amaro / Zona Sul": (-23.6549, -46.7096),
+    "Todas as regiões": (-23.5505, -46.6333, None),
+    "Centro / Sé": (-23.5505, -46.6333, "Centro"),
+    "Paulista / Consolação": (-23.5614, -46.6559, None),
+    "Vila Mariana / Ibirapuera": (-23.5874, -46.6576, "Sul"),
+    "Santana / Cachoeirinha / Zona Norte": (-23.4850, -46.6450, "Norte"),
+    "Tatuapé / Zona Leste": (-23.5403, -46.5762, "Leste"),
+    "Pinheiros / Zona Oeste": (-23.5666, -46.6914, "Oeste"),
+    "Santo Amaro / Zona Sul": (-23.6549, -46.7096, "Sul"),
 }
 
 DADOS_INICIAIS = [
@@ -50,10 +52,11 @@ DADOS_INICIAIS = [
         "latitude": -23.4578,
         "longitude": -46.6332,
         "transporte_proximo": "Metrô Tucuruvi + ônibus",
-        "horario_funcionamento": "Diariamente, consulte horários oficiais de abertura e fechamento",
+        "horario_funcionamento": "Diariamente (consulte horários vigentes de abertura e fechamento)",
         "tipos_eventos": "Caminhada, trilhas, áreas verdes, convivência e lazer ao ar livre",
         "detalhes_gratuidade": "Entrada gratuita no parque; o acesso ao Núcleo Pedra Grande é cobrado à parte.",
         "link_mapa": "https://maps.google.com/?q=-23.4578,-46.6332",
+        "ancora": True,
     },
     {
         "id": 11,
@@ -70,6 +73,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Áreas verdes, trilhas, quadras esportivas, convivência e atividades livres",
         "detalhes_gratuidade": "Acesso livre às áreas verdes, trilhas e quadras abertas.",
         "link_mapa": "https://maps.google.com/?q=-23.5050,-46.6258",
+        "ancora": True,
     },
     {
         "id": 20,
@@ -86,6 +90,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Caminhada, áreas de convivência, gramados e lazer ao ar livre",
         "detalhes_gratuidade": "Entrada gratuita com áreas de convivência, caminhada e lazer.",
         "link_mapa": "https://maps.google.com/?q=-23.5169,-46.6056",
+        "ancora": False,
     },
     {
         "id": 12,
@@ -100,8 +105,9 @@ DADOS_INICIAIS = [
         "transporte_proximo": "Metrô Tucuruvi + ônibus até o Horto",
         "horario_funcionamento": "Dias e horários definidos pela concessão/parque (verifique antes de ir)",
         "tipos_eventos": "Trilhas na mata atlântica, mirante Pedra Grande e caminhada ecológica",
-        "detalhes_gratuidade": "Acesso pago (última referência ~R$ 50; consulte tarifa vigente e isenções).",
+        "detalhes_gratuidade": "Acesso pago (consulte tarifa vigente, agendamento e regras de isenção).",
         "link_mapa": "https://maps.google.com/?q=-23.4486,-46.6339",
+        "ancora": True,
     },
     {
         "id": 17,
@@ -118,6 +124,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Trilhas em área de preservação, contato com a natureza e caminhada",
         "detalhes_gratuidade": "Unidade da Cantareira; confira ingresso, agendamento e regras de visitação.",
         "link_mapa": "https://maps.google.com/?q=-23.3842,-46.5978",
+        "ancora": False,
     },
     {
         "id": 18,
@@ -134,6 +141,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Trilhas monitoradas/guiadas, áreas verdes e caminhada na serra",
         "detalhes_gratuidade": "Unidade da Cantareira; confira ingresso, agendamento e regras de visitação.",
         "link_mapa": "https://maps.google.com/?q=-23.4508,-46.5847",
+        "ancora": False,
     },
     {
         "id": 19,
@@ -150,6 +158,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Trilhas, áreas arborizadas e passeios ao ar livre na região norte",
         "detalhes_gratuidade": "Unidade da Cantareira; confira ingresso, agendamento e regras de visitação.",
         "link_mapa": "https://maps.google.com/?q=-23.4125,-46.5889",
+        "ancora": False,
     },
     {
         "id": 1,
@@ -166,6 +175,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Caminhada, corrida, bicicleta, gramados, convivência e eventos abertos",
         "detalhes_gratuidade": "Entrada gratuita todos os dias nas áreas abertas e trilhas.",
         "link_mapa": "https://maps.google.com/?q=-23.5874,-46.6576",
+        "ancora": True,
     },
     {
         "id": 13,
@@ -182,8 +192,60 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Áreas de lazer, gramados, trilhas, piquenique e passeios ao ar livre",
         "detalhes_gratuidade": "Acesso gratuito às áreas de lazer, gramados e trilhas.",
         "link_mapa": "https://maps.google.com/?q=-23.4958,-46.5178",
+        "ancora": False,
     },
-    # --- TEATRO (FÁBRICAS DE CULTURA + CEUS + ESPAÇOS CULTURAIS) ---
+    # --- TEATRO (FÁBRICAS DE CULTURA + CEUS + CENTROS CULTURAIS) ---
+    {
+        "id": 34,
+        "nome": "Fábrica de Cultura Vila Nova Cachoeirinha",
+        "tema": "Teatro",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Franklin do Amaral, 1575",
+        "bairro": "Vila Nova Cachoeirinha",
+        "zona": "Norte",
+        "latitude": -23.4658,
+        "longitude": -46.6664,
+        "transporte_proximo": "Terminal Cachoeirinha / Metrô Santana + ônibus",
+        "horario_funcionamento": "Terça e quarta 9h–21h; quinta e sexta 9h–19h; sábado 10h–17h; domingo 12h–17h (fecha segunda)",
+        "tipos_eventos": "Teatro, dança, música, shows, ateliês, biblioteca e atividades comunitárias",
+        "detalhes_gratuidade": "Acesso e programação culturais gratuitos; consulte vagas em oficinas e agenda.",
+        "link_mapa": "https://maps.google.com/?q=-23.4658,-46.6664",
+        "ancora": True,
+    },
+    {
+        "id": 35,
+        "nome": "Fábrica de Cultura Brasilândia",
+        "tema": "Teatro",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Av. General Penha Brasil, 2508",
+        "bairro": "Brasilândia",
+        "zona": "Norte",
+        "latitude": -23.4572,
+        "longitude": -46.6939,
+        "transporte_proximo": "Metrô Santana / Lapa + ônibus linhas Brasilândia",
+        "horario_funcionamento": "Terça a sexta 9h–19h; sábado 9h–17h (fecha domingo e segunda)",
+        "tipos_eventos": "Apresentações culturais, teatro, dança, música, cursos livres e biblioteca",
+        "detalhes_gratuidade": "Programação cultural e cursos gratuitos conforme inscrições e agenda da unidade.",
+        "link_mapa": "https://maps.google.com/?q=-23.4572,-46.6939",
+        "ancora": True,
+    },
+    {
+        "id": 36,
+        "nome": "Fábrica de Cultura Brasilândia — Núcleo Taipas",
+        "tema": "Teatro",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Joaquim Pimentel, 200",
+        "bairro": "Brasilândia / Taipas",
+        "zona": "Norte",
+        "latitude": -23.4425,
+        "longitude": -46.7186,
+        "transporte_proximo": "Ônibus linhas Taipas / Brasilândia",
+        "horario_funcionamento": "Terça a sexta 9h–19h; sábado 9h–17h (fecha domingo e segunda)",
+        "tipos_eventos": "Oficinas culturais, vivências artísticas, teatro e programação comunitária",
+        "detalhes_gratuidade": "Atividades gratuitas abertas à comunidade conforme programação vigente.",
+        "link_mapa": "https://maps.google.com/?q=-23.4425,-46.7186",
+        "ancora": True,
+    },
     {
         "id": 21,
         "nome": "Centro Cultural da Juventude (CCJ) — Teatro",
@@ -199,6 +261,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Peças teatrais, saraus, apresentações cênicas e encontros culturais",
         "detalhes_gratuidade": "Programação cultural e apresentações teatrais gratuitas.",
         "link_mapa": "https://maps.google.com/?q=-23.4792,-46.6667",
+        "ancora": False,
     },
     {
         "id": 24,
@@ -215,6 +278,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Teatro, dança, música, oficinas culturais e apresentações comunitárias",
         "detalhes_gratuidade": "Atividades culturais e apresentações abertas à comunidade conforme programação da SME.",
         "link_mapa": "https://maps.google.com/?q=-23.4656,-46.5889",
+        "ancora": True,
     },
     {
         "id": 25,
@@ -231,6 +295,24 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Teatro, shows, contação de histórias e programação do Núcleo de Ação Cultural",
         "detalhes_gratuidade": "Programação cultural gratuita conforme agenda da unidade na rede CEU.",
         "link_mapa": "https://maps.google.com/?q=-23.4461,-46.6056",
+        "ancora": False,
+    },
+    {
+        "id": 37,
+        "nome": "Centro Cultural Banco do Brasil (CCBB SP) — Teatro e Exposições",
+        "tema": "Teatro",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Álvares Penteado, 112",
+        "bairro": "Centro Histórico",
+        "zona": "Centro",
+        "latitude": -23.5475,
+        "longitude": -46.6347,
+        "transporte_proximo": "Metrô São Bento / Sé",
+        "horario_funcionamento": "Segunda e quarta a domingo, 9h às 20h (fecha às terças)",
+        "tipos_eventos": "Peças teatrais, exposições de arte, música ao vivo, cinema e programação educativa",
+        "detalhes_gratuidade": "Acesso e programação geralmente gratuitos (sujeitos a reserva/retirada de ingresso antecipada).",
+        "link_mapa": "https://maps.google.com/?q=-23.5475,-46.6347",
+        "ancora": True,
     },
     {
         "id": 26,
@@ -247,6 +329,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Teatro, música, dança, mostras artísticas e oficinas culturais",
         "detalhes_gratuidade": "Oficinas, apresentações e programação gratuita; consulte vagas e agenda no site oficial.",
         "link_mapa": "https://maps.google.com/?q=-23.5389,-46.5972",
+        "ancora": True,
     },
     {
         "id": 27,
@@ -263,6 +346,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Teatro, dança, apresentações artísticas, biblioteca e oficinas",
         "detalhes_gratuidade": "Apresentações e atividades culturais gratuitas conforme programação da unidade.",
         "link_mapa": "https://maps.google.com/?q=-23.5047,-46.4253",
+        "ancora": False,
     },
     {
         "id": 28,
@@ -279,6 +363,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Teatro, dança, mostras culturais, exposições e atividades formativas",
         "detalhes_gratuidade": "Programação cultural e mostras gratuitas; confira agenda e inscrições.",
         "link_mapa": "https://maps.google.com/?q=-23.6119,-46.5044",
+        "ancora": False,
     },
     {
         "id": 29,
@@ -295,6 +380,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Teatro, dança, mostras artísticas, música e formação cultural",
         "detalhes_gratuidade": "Atividades culturais e apresentações gratuitas conforme agenda da Fábrica.",
         "link_mapa": "https://maps.google.com/?q=-23.5011,-46.3986",
+        "ancora": False,
     },
     {
         "id": 30,
@@ -311,6 +397,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Teatro, dança, apresentações cênicas, oficinas e atividades comunitárias",
         "detalhes_gratuidade": "Apresentações e atividades gratuitas; verifique programação vigente.",
         "link_mapa": "https://maps.google.com/?q=-23.5958,-46.4053",
+        "ancora": False,
     },
     {
         "id": 3,
@@ -327,6 +414,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Espetáculos teatrais, montagens independentes, dança e música",
         "detalhes_gratuidade": "Peças e apresentações com retirada gratuita de ingressos.",
         "link_mapa": "https://maps.google.com/?q=-23.5714,-46.6392",
+        "ancora": True,
     },
     {
         "id": 4,
@@ -343,6 +431,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Ópera, concertos, dança, apresentações especiais e visitas",
         "detalhes_gratuidade": "Apresentações abertas e ingressos populares em datas da programação.",
         "link_mapa": "https://maps.google.com/?q=-23.5453,-46.6386",
+        "ancora": True,
     },
     {
         "id": 14,
@@ -359,8 +448,26 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Teatro, música, cultura popular, dança e eventos abertos",
         "detalhes_gratuidade": "Programação teatral gratuita ou a preços acessíveis conforme agenda.",
         "link_mapa": "https://maps.google.com/?q=-23.5042,-46.5356",
+        "ancora": False,
     },
     # --- CINEMA ---
+    {
+        "id": 38,
+        "nome": "Centro Cultural Banco do Brasil (CCBB SP) — Cinema",
+        "tema": "Cinema",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Álvares Penteado, 112",
+        "bairro": "Centro Histórico",
+        "zona": "Centro",
+        "latitude": -23.5475,
+        "longitude": -46.6347,
+        "transporte_proximo": "Metrô São Bento / Sé",
+        "horario_funcionamento": "Segunda e quarta a domingo, 9h às 20h (fecha às terças; sessões conforme agenda)",
+        "tipos_eventos": "Mostras de cinema, retrospectivas, sessões especiais e debates audiovisuais",
+        "detalhes_gratuidade": "Programação de cinema geralmente gratuita (consulte retirada de ingresso no site/bilheteria).",
+        "link_mapa": "https://maps.google.com/?q=-23.5475,-46.6347",
+        "ancora": True,
+    },
     {
         "id": 22,
         "nome": "Spcine — CEU Jaçanã",
@@ -376,6 +483,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Exibições de cinema nacional, animações, mostras e sessões comunitárias",
         "detalhes_gratuidade": "Exibições gratuitas de cinema no CEU conforme programação.",
         "link_mapa": "https://maps.google.com/?q=-23.4656,-46.5889",
+        "ancora": True,
     },
     {
         "id": 31,
@@ -392,6 +500,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Exibições audiovisuais, cinema, cineclubes e atividades culturais",
         "detalhes_gratuidade": "Sessões e atividades culturais gratuitas conforme agenda da unidade.",
         "link_mapa": "https://maps.google.com/?q=-23.5047,-46.5728",
+        "ancora": False,
     },
     {
         "id": 15,
@@ -408,6 +517,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Mostras de cinema, longas, curtas e sessões abertas ao público",
         "detalhes_gratuidade": "Exibições gratuitas de cinema no CEU conforme programação.",
         "link_mapa": "https://maps.google.com/?q=-23.5742,-46.7361",
+        "ancora": False,
     },
     {
         "id": 5,
@@ -424,6 +534,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Cinema autoral, festivais, mostras internacionais e debates",
         "detalhes_gratuidade": "Ingressos a preço popular para credenciados Sesc e público geral.",
         "link_mapa": "https://maps.google.com/?q=-23.5625,-46.6667",
+        "ancora": True,
     },
     {
         "id": 6,
@@ -440,6 +551,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Sessões de cinema, retrospectivas, documentários e mostras temáticas",
         "detalhes_gratuidade": "Sessões gratuitas do Circuito Spcine mediante retirada de ingresso.",
         "link_mapa": "https://maps.google.com/?q=-23.5714,-46.6392",
+        "ancora": False,
     },
     # --- EXERCÍCIO ---
     {
@@ -457,6 +569,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Práticas corporais, alongamento, recreação, esportes e convivência",
         "detalhes_gratuidade": "Áreas de convivência e atividades físicas livres conforme agenda.",
         "link_mapa": "https://maps.google.com/?q=-23.5056,-46.6283",
+        "ancora": True,
     },
     {
         "id": 32,
@@ -473,6 +586,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Quadras, caminhada/corrida, condicionamento físico, artes marciais e piscina",
         "detalhes_gratuidade": "Práticas esportivas e lazer; verifique regras de uso livre, inscrições e piscina.",
         "link_mapa": "https://maps.google.com/?q=-23.4656,-46.5889",
+        "ancora": True,
     },
     {
         "id": 33,
@@ -489,6 +603,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Modalidades coletivas, ginástica, caminhada, esportes e lazer comunitário",
         "detalhes_gratuidade": "Modalidades esportivas e espaços comunitários; consulte horários e inscrições.",
         "link_mapa": "https://maps.google.com/?q=-23.4461,-46.6056",
+        "ancora": False,
     },
     {
         "id": 8,
@@ -505,6 +620,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Caminhada, corrida, alongamento, aparelhos ao ar livre e lazer",
         "detalhes_gratuidade": "Pistas, áreas ao ar livre e aparelhos de ginástica gratuitos.",
         "link_mapa": "https://maps.google.com/?q=-23.5466,-46.7219",
+        "ancora": True,
     },
     # --- ALIMENTAÇÃO ---
     {
@@ -522,6 +638,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Refeições completas (café da manhã, almoço e jantar conforme operação)",
         "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço; gratuidade para pessoas em situação de rua).",
         "link_mapa": "https://maps.google.com/?q=-23.4979,-46.6264",
+        "ancora": True,
     },
     {
         "id": 23,
@@ -538,6 +655,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Refeições a preço popular para o público geral",
         "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço; gratuidade para pessoas em situação de rua).",
         "link_mapa": "https://maps.google.com/?q=-23.4797,-46.6033",
+        "ancora": False,
     },
     {
         "id": 16,
@@ -554,6 +672,7 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Refeições a preço popular na região central",
         "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço; gratuidade para pessoas em situação de rua).",
         "link_mapa": "https://maps.google.com/?q=-23.5435,-46.6315",
+        "ancora": True,
     },
     {
         "id": 9,
@@ -570,8 +689,15 @@ DADOS_INICIAIS = [
         "tipos_eventos": "Lanches, restaurantes, boxes de gastronomia e passeio gastronômico",
         "detalhes_gratuidade": "Entrada gratuita para passeio; lanches e refeições pagos no local.",
         "link_mapa": "https://maps.google.com/?q=-23.5419,-46.6292",
+        "ancora": True,
     },
 ]
+
+
+def normalizar_texto(texto: str) -> str:
+    limpo = unicodedata.normalize("NFKD", str(texto or "").lower())
+    sem_acentos = "".join(ch for ch in limpo if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9\s]", " ", sem_acentos)
 
 
 def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -584,20 +710,69 @@ def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return 2 * raio_terra_km * math.atan2(math.sqrt(a), math.sqrt(1 - a))
 
 
+def mesclar_duplicatas(df: pd.DataFrame) -> pd.DataFrame:
+    """Identifica e mescla registros duplicados por nome/endereço normalizados e proximidade."""
+    if df.empty:
+        return df
+
+    registros = df.to_dict(orient="records")
+    unicos = []
+
+    for item in registros:
+        nome_norm = normalizar_texto(item.get("nome", ""))
+        end_norm = normalizar_texto(item.get("endereco", ""))
+        tema_norm = normalizar_texto(item.get("tema", ""))
+        lat = item.get("latitude")
+        lon = item.get("longitude")
+
+        match_idx = None
+        for idx, base_item in enumerate(unicos):
+            base_nome = normalizar_texto(base_item.get("nome", ""))
+            base_end = normalizar_texto(base_item.get("endereco", ""))
+            base_tema = normalizar_texto(base_item.get("tema", ""))
+
+            mesmo_tema = tema_norm == base_tema
+            mesmo_nome = nome_norm and nome_norm == base_nome
+            mesmo_end = end_norm and end_norm == base_end
+
+            prox_km = None
+            if (
+                pd.notna(lat)
+                and pd.notna(lon)
+                and pd.notna(base_item.get("latitude"))
+                and pd.notna(base_item.get("longitude"))
+            ):
+                prox_km = haversine_km(float(lat), float(lon), float(base_item["latitude"]), float(base_item["longitude"]))
+
+            if mesmo_tema and (mesmo_nome or (mesmo_end and prox_km is not None and prox_km <= 0.15)):
+                match_idx = idx
+                break
+
+        if match_idx is None:
+            unicos.append(item)
+        else:
+            existente = unicos[match_idx]
+            for campo, valor in item.items():
+                atual = existente.get(campo)
+                if pd.isna(atual) or str(atual).strip() == "":
+                    if pd.notna(valor) and str(valor).strip() != "":
+                        existente[campo] = valor
+            existente["ancora"] = bool(existente.get("ancora", False)) or bool(item.get("ancora", False))
+
+    return pd.DataFrame(unicos)
+
+
 @st.cache_data
 def carregar_atracoes() -> pd.DataFrame:
     df_base = pd.DataFrame(DADOS_INICIAIS)
     csv_path = Path("data/seed_atracoes.csv")
     if csv_path.exists():
         df_csv = pd.read_csv(csv_path)
-        df = pd.concat([df_csv, df_base], ignore_index=True)
-        if "id" in df.columns:
-            df = df.drop_duplicates(subset=["id"], keep="last")
-        df = df.drop_duplicates(subset=["nome", "endereco"], keep="last")
+        df = pd.concat([df_base, df_csv], ignore_index=True)
     else:
         df = df_base
 
-    for col in [
+    campos_texto = [
         "endereco",
         "bairro",
         "zona",
@@ -606,15 +781,22 @@ def carregar_atracoes() -> pd.DataFrame:
         "tipos_eventos",
         "detalhes_gratuidade",
         "link_mapa",
-    ]:
+    ]
+    for col in campos_texto:
         if col not in df.columns:
             df[col] = ""
         else:
             df[col] = df[col].fillna("")
 
+    if "ancora" not in df.columns:
+        df["ancora"] = False
+    else:
+        df["ancora"] = df["ancora"].fillna(False).astype(bool)
+
     df["latitude"] = pd.to_numeric(df["latitude"], errors="coerce")
     df["longitude"] = pd.to_numeric(df["longitude"], errors="coerce")
-    return df.dropna(subset=["latitude", "longitude"]).reset_index(drop=True)
+    df = df.dropna(subset=["latitude", "longitude"]).reset_index(drop=True)
+    return mesclar_duplicatas(df).reset_index(drop=True)
 
 
 def render_tela_abertura():
@@ -803,6 +985,16 @@ st.markdown(
         padding: 3px 10px;
         border-radius: 999px;
       }
+      .badge-ancora {
+        display: inline-block;
+        background: #FEF9C3;
+        color: #854D0E;
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+        margin-left: 6px;
+      }
       .btn-mapa-externo {
         display: block;
         text-align: center;
@@ -830,6 +1022,10 @@ if "temas_selecionados" not in st.session_state:
     st.session_state.temas_selecionados = ["Parques", "Teatro"]
 if "local_selecionado" not in st.session_state:
     st.session_state.local_selecionado = None
+if "termo_busca" not in st.session_state:
+    st.session_state.termo_busca = ""
+if "raio_max_km" not in st.session_state:
+    st.session_state.raio_max_km = None
 
 if st.session_state.tela == "abertura":
     st.markdown(
@@ -881,7 +1077,24 @@ elif st.session_state.tela == "temas":
     st.caption("Os resultados serão exibidos na ordem em que os temas aparecem abaixo.")
 
     ref_escolhida = st.selectbox("Onde você está (ou região em SP)?", list(REFERENCIAS_SP.keys()))
-    lat_user, lon_user = REFERENCIAS_SP[ref_escolhida]
+    lat_user, lon_user, zona_alvo = REFERENCIAS_SP[ref_escolhida]
+
+    termo = st.text_input(
+        "Buscar por nome, bairro, rua, CEU, Fábrica ou atividade (opcional)",
+        value=st.session_state.termo_busca,
+        placeholder="Ex.: Cachoeirinha, CCBB, Jaçanã, trilha...",
+    )
+
+    raio_opcao = st.selectbox(
+        "Distância máxima a partir da referência",
+        ["Sem limite de distância", "Até 5 km", "Até 10 km", "Até 15 km"],
+    )
+    mapa_raio = {
+        "Sem limite de distância": None,
+        "Até 5 km": 5.0,
+        "Até 10 km": 10.0,
+        "Até 15 km": 15.0,
+    }
 
     st.markdown("**Temas (na ordem de exibição):**")
     selecionados = []
@@ -896,7 +1109,10 @@ elif st.session_state.tela == "temas":
 
     st.session_state.temas_selecionados = selecionados
     st.session_state.coords_usuario = (lat_user, lon_user)
+    st.session_state.zona_alvo = zona_alvo
     st.session_state.ref_nome = ref_escolhida
+    st.session_state.termo_busca = termo.strip()
+    st.session_state.raio_max_km = mapa_raio[raio_opcao]
 
     c1, c2 = st.columns(2)
     if c1.button("⬅️ Voltar", use_container_width=True):
@@ -917,6 +1133,7 @@ elif st.session_state.tela == "detalhes":
         st.rerun()
 
     badge_cls = "badge-gratis" if loc.get("faixa_preco") == "Evento Gratuito" else "badge-pago"
+    ancora_html = '<span class="badge-ancora">Ponto de referência</span>' if loc.get("ancora") else ""
     endereco_txt = f" — {loc['endereco']}" if str(loc.get("endereco", "")).strip() else ""
     horario_txt = str(loc.get("horario_funcionamento", "")).strip() or "Consulte horários vigentes da unidade"
     eventos_txt = str(loc.get("tipos_eventos", "")).strip() or "Atividades culturais, lazer e convivência"
@@ -927,7 +1144,7 @@ elif st.session_state.tela == "detalhes":
     st.markdown(
         f"""
         <div class="painel-detalhe">
-          <span class="{badge_cls}">{loc.get('faixa_preco', '')}</span>
+          <span class="{badge_cls}">{loc.get('faixa_preco', '')}</span>{ancora_html}
           <div style="font-size:1.25rem;font-weight:800;margin-top:8px;">{loc.get('nome', '')}</div>
           <div style="font-size:0.88rem;color:#374151;margin-top:4px;">
             📍 <b>{loc.get('bairro', '')}</b> ({loc.get('zona', '')}){endereco_txt} • <b>{dist_txt}</b>
@@ -963,43 +1180,55 @@ elif st.session_state.tela == "detalhes":
 
 else:
     lat_user, lon_user = st.session_state.get("coords_usuario", (-23.5505, -46.6333))
+    zona_alvo = st.session_state.get("zona_alvo", None)
     ref_nome = st.session_state.get("ref_nome", "Todas as regiões")
+    termo_busca = st.session_state.get("termo_busca", "")
+    raio_max_km = st.session_state.get("raio_max_km", None)
 
     titulo_regiao = "Todas as regiões de SP" if ref_nome == "Todas as regiões" else f"Perto de {ref_nome}"
     st.markdown(f"### 3. {titulo_regiao}")
     st.caption(f"Faixas: {', '.join(st.session_state.precos_selecionados)}")
+    if termo_busca:
+        st.caption(f"Filtro por termo: **{termo_busca}**")
 
     filtrado = df_atracoes[df_atracoes["faixa_preco"].isin(st.session_state.precos_selecionados)].copy()
 
-    if "Zona Norte" in ref_nome:
-        filtrado_zona = filtrado[filtrado["zona"] == "Norte"]
+    if zona_alvo:
+        filtrado_zona = filtrado[filtrado["zona"] == zona_alvo]
         if not filtrado_zona.empty:
             filtrado = filtrado_zona.copy()
-    elif "Zona Leste" in ref_nome:
-        filtrado_zona = filtrado[filtrado["zona"] == "Leste"]
-        if not filtrado_zona.empty:
-            filtrado = filtrado_zona.copy()
-    elif "Zona Oeste" in ref_nome:
-        filtrado_zona = filtrado[filtrado["zona"] == "Oeste"]
-        if not filtrado_zona.empty:
-            filtrado = filtrado_zona.copy()
-    elif "Zona Sul" in ref_nome or "Ibirapuera" in ref_nome:
-        filtrado_zona = filtrado[filtrado["zona"] == "Sul"]
-        if not filtrado_zona.empty:
-            filtrado = filtrado_zona.copy()
-    elif "Centro" in ref_nome:
-        filtrado_zona = filtrado[filtrado["zona"] == "Centro"]
-        if not filtrado_zona.empty:
-            filtrado = filtrado_zona.copy()
+
+    if termo_busca:
+        termo_norm = normalizar_texto(termo_busca).strip()
+        if termo_norm:
+            campos_busca = (
+                filtrado["nome"].apply(normalizar_texto)
+                + " "
+                + filtrado["bairro"].apply(normalizar_texto)
+                + " "
+                + filtrado["endereco"].apply(normalizar_texto)
+                + " "
+                + filtrado["zona"].apply(normalizar_texto)
+                + " "
+                + filtrado["tipos_eventos"].apply(normalizar_texto)
+                + " "
+                + filtrado["transporte_proximo"].apply(normalizar_texto)
+            )
+            filtrado = filtrado[campos_busca.str.contains(re.escape(termo_norm), na=False)].copy()
 
     filtrado["distancia_km"] = filtrado.apply(
         lambda r: haversine_km(lat_user, lon_user, r["latitude"], r["longitude"]),
         axis=1,
     )
 
+    if raio_max_km is not None:
+        filtrado = filtrado[filtrado["distancia_km"] <= float(raio_max_km)].copy()
+
     for tema in st.session_state.temas_selecionados:
         st.markdown(f"#### 📌 {tema}")
-        df_tema = filtrado[filtrado["tema"] == tema].sort_values("distancia_km", ascending=True)
+        df_tema = filtrado[filtrado["tema"] == tema].copy()
+        df_tema["_prioridade"] = df_tema["ancora"].apply(lambda x: 0 if bool(x) else 1)
+        df_tema = df_tema.sort_values(["_prioridade", "distancia_km", "nome"], ascending=[True, True, True])
 
         if df_tema.empty:
             st.info(f"Nenhuma opção de **{tema}** encontrada para esse filtro.")
@@ -1007,12 +1236,13 @@ else:
 
         for idx, (_, row) in enumerate(df_tema.iterrows()):
             badge_cls = "badge-gratis" if row["faixa_preco"] == "Evento Gratuito" else "badge-pago"
+            ancora_html = '<span class="badge-ancora">Referência</span>' if row.get("ancora") else ""
             endereco_txt = f" • {row['endereco']}" if str(row.get("endereco", "")).strip() else ""
 
             st.markdown(
                 f"""
                 <div class="card-atracao">
-                  <span class="{badge_cls}">{row['faixa_preco']}</span>
+                  <span class="{badge_cls}">{row['faixa_preco']}</span>{ancora_html}
                   <div style="font-size:1.05rem;font-weight:800;margin-top:6px;">{row['nome']}</div>
                   <div style="font-size:0.86rem;color:#374151;margin-top:2px;">
                     📍 {row['bairro']} ({row['zona']}){endereco_txt} • <b>{row['distancia_km']:.1f} km</b>

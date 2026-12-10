@@ -121,4 +121,4 @@ DADOS_INICIAIS = [
         "longitude": -46.5978,
         "transporte_proximo": "Terminal Tucuruvi + ônibus linha Águas Claras",
         "horario_funcionamento": "Dias e horários específicos do núcleo (confira funcionamento vigente)",
-        "tipos_eventos": "Trilhas em área de preservação
+        "tipos_eventos": "Trilhas em área de preservação, contato com a natureza e caminhada",

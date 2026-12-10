@@ -17,6 +17,50 @@ st.set_page_config(
 TEMAS_PADRAO = ["Parques", "Teatro", "Cinema", "Exercício", "Alimentação"]
 FAIXAS_PRECO = ["Evento Gratuito", "Preço Popular", "Preço Normal"]
 
+ICONES_TEMA_SVG = {
+    "Alimentação": """
+        <svg class="tema-icone-svg" viewBox="0 0 48 48" aria-hidden="true">
+          <circle class="t-bubble" cx="24" cy="24" r="21" />
+          <path class="t-line" d="M 16 15 V 22 C 16 25 20 25 20 22 V 15 M 18 15 V 34" />
+          <path class="t-line" d="M 30 34 V 15 C 34 15 34 24 30 25" />
+        </svg>
+    """,
+    "Parques": """
+        <svg class="tema-icone-svg" viewBox="0 0 48 48" aria-hidden="true">
+          <circle class="t-bubble" cx="24" cy="24" r="21" />
+          <path class="t-line" d="M 24 13 C 17 13 14 18 16 23 C 12 26 14 31 20 31 H 28 C 34 31 36 26 32 23 C 34 18 31 13 24 13 Z" />
+          <path class="t-line" d="M 24 31 V 36 M 20 36 H 28" />
+        </svg>
+    """,
+    "Teatro": """
+        <svg class="tema-icone-svg" viewBox="0 0 48 48" aria-hidden="true">
+          <circle class="t-bubble" cx="24" cy="24" r="21" />
+          <path class="t-line" d="M 15 15 C 21 13 27 13 33 15 V 25 C 33 32 24 36 24 36 C 24 36 15 32 15 25 Z" />
+          <path class="t-line" d="M 19.5 21 Q 21 18.5 22.5 21 M 25.5 21 Q 27 18.5 28.5 21" />
+          <path class="t-line" d="M 20 27 Q 24 31 28 27" />
+        </svg>
+    """,
+    "Cinema": """
+        <svg class="tema-icone-svg" viewBox="0 0 48 48" aria-hidden="true">
+          <circle class="t-bubble" cx="24" cy="24" r="21" />
+          <rect class="t-line" x="14" y="17" width="20" height="16" rx="2" />
+          <line class="t-line" x1="14" y1="22" x2="34" y2="22" />
+          <line class="t-line" x1="19" y1="17" x2="22" y2="22" />
+          <line class="t-line" x1="26" y1="17" x2="29" y2="22" />
+        </svg>
+    """,
+    "Exercício": """
+        <svg class="tema-icone-svg" viewBox="0 0 48 48" aria-hidden="true">
+          <circle class="t-bubble" cx="24" cy="24" r="21" />
+          <line class="t-line" x1="17" y1="24" x2="31" y2="24" />
+          <rect class="t-line" x="14" y="18" width="3.5" height="12" rx="1" />
+          <line class="t-line" x1="11" y1="20.5" x2="11" y2="27.5" />
+          <rect class="t-line" x="30.5" y="18" width="3.5" height="12" rx="1" />
+          <line class="t-line" x1="37" y1="20.5" x2="37" y2="27.5" />
+        </svg>
+    """,
+}
+
 REFERENCIAS_SP = {
     "Todas as regiões": (-23.5505, -46.6333, None),
     "Centro / Sé": (-23.5505, -46.6333, "Centro"),
@@ -193,14 +237,28 @@ def carregar_atracoes() -> pd.DataFrame:
     return mesclar_duplicatas(df).reset_index(drop=True)
 
 
+def render_cabecalho_tema(tema: str):
+    icone_html = ICONES_TEMA_SVG.get(tema, ICONES_TEMA_SVG["Parques"])
+    st.markdown(
+        f"""
+        <div class="tema-cabecalho">
+          {icone_html}
+          <span class="tema-titulo">{tema}</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def render_tela_abertura():
     html_abertura = """<!DOCTYPE html>
 <html lang='pt-BR'>
 <head>
 <meta charset='UTF-8' />
+<meta name='color-scheme' content='light only' />
 <link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap' rel='stylesheet'>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; color-scheme: light only; }
 html, body {
   width: 100%; height: 100%; background-color: #FFFFFF;
   font-family: 'Plus Jakarta Sans', sans-serif; color: #14532D;
@@ -302,19 +360,25 @@ st.markdown(
     """
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
-      html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"], .main {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+
+      :root, html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"], .main {
+        color-scheme: light only !important;
+        forced-color-adjust: none !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
         background-color: #FFFFFF !important;
-        color: #14532D;
+        color: #14532D !important;
       }
+
       .block-container {
         max-width: 430px !important;
         min-height: 100vh;
         margin: 0 auto !important;
         padding: 1.1rem 1rem 2rem 1rem !important;
-        background-color: #FFFFFF;
+        background-color: #FFFFFF !important;
+        color: #14532D !important;
         box-shadow: 0 10px 30px rgba(20, 83, 45, 0.08);
       }
+
       @media (max-width: 480px) {
         .block-container {
           max-width: 100% !important;
@@ -322,324 +386,37 @@ st.markdown(
           padding: 0.9rem 0.85rem 1.75rem 0.85rem !important;
         }
       }
+
       .topo-marca {
         font-size: 1.4rem;
         font-weight: 800;
-        color: #15803D;
+        color: #15803D !important;
         margin-bottom: 0.4rem;
         padding-bottom: 0.4rem;
       }
       .topo-marca span {
-        background-color: #DCFCE7;
-        color: #15803D;
+        background-color: #DCFCE7 !important;
+        color: #15803D !important;
         padding: 2px 9px;
         border-radius: 999px;
         font-size: 0.92rem;
         margin-left: 4px;
       }
-      .stButton > button {
-        border-radius: 14px;
-        border: 1.5px solid #16A34A;
-        font-weight: 700;
-        padding: 0.72rem 1rem;
-        min-height: 46px;
-      }
-      .card-atracao {
-        background: #F8FAF9;
-        border: 1px solid #BBF7D0;
-        border-left: 5px solid #16A34A;
-        border-radius: 16px;
-        padding: 14px 15px;
-        margin-bottom: 8px;
-      }
-      .painel-detalhe {
-        background: #F8FAF9;
-        border: 1px solid #BBF7D0;
-        border-radius: 16px;
-        padding: 16px;
-        margin-bottom: 14px;
-      }
-      .badge-gratis {
-        display: inline-block;
-        background: #DCFCE7;
-        color: #15803D;
-        font-size: 0.76rem;
-        font-weight: 700;
-        padding: 3px 10px;
-        border-radius: 999px;
-      }
-      .badge-pago {
-        display: inline-block;
-        background: #ECFDF5;
-        color: #065F46;
-        border: 1px solid #A7F3D0;
-        font-size: 0.76rem;
-        font-weight: 700;
-        padding: 3px 10px;
-        border-radius: 999px;
-      }
-      .badge-ancora {
-        display: inline-block;
-        background: #FEF9C3;
-        color: #854D0E;
-        font-size: 0.74rem;
-        font-weight: 700;
-        padding: 3px 9px;
-        border-radius: 999px;
-        margin-left: 6px;
-      }
-      .btn-mapa-externo {
-        display: block;
-        text-align: center;
-        background: #15803D;
-        color: #FFFFFF !important;
-        font-weight: 700;
-        text-decoration: none;
-        padding: 12px 14px;
-        border-radius: 14px;
-        margin-top: 8px;
+
+      .tema-cabecalho {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 14px;
         margin-bottom: 10px;
       }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-for k, v in {
-    "tela": "abertura",
-    "abertura_iniciada_em": time.monotonic(),
-    "precos_selecionados": ["Evento Gratuito"],
-    "temas_selecionados": ["Parques", "Teatro"],
-    "local_selecionado": None,
-    "termo_busca": "",
-    "raio_max_km": None,
-}.items():
-    if k not in st.session_state:
-        st.session_state[k] = v
-
-if st.session_state.tela == "abertura":
-    st.markdown(
-        """
-        <style>
-          header, [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer {
-            display: none !important;
-          }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
-    render_tela_abertura()
-    if st.button("Pular apresentação ➡️", use_container_width=True):
-        st.session_state.tela = "precos"
-        st.rerun()
-    restante = 8.0 - (time.monotonic() - st.session_state.abertura_iniciada_em)
-    if restante > 0:
-        time.sleep(restante)
-    st.session_state.tela = "precos"
-    st.rerun()
-
-st.markdown('<div class="topo-marca">DiGratis <span>SP</span></div>', unsafe_allow_html=True)
-df_atracoes = carregar_atracoes()
-
-if st.session_state.tela == "precos":
-    st.markdown("### 1. Escolha uma ou mais opções de valor")
-    st.caption("Você pode marcar 1, 2 ou todas as opções abaixo.")
-    for faixa in FAIXAS_PRECO:
-        ativa = faixa in st.session_state.precos_selecionados
-        label = f"✅ {faixa}" if ativa else f"○  {faixa}"
-        if st.button(label, key=f"btn_preco_{faixa}", use_container_width=True):
-            if ativa and len(st.session_state.precos_selecionados) > 1:
-                st.session_state.precos_selecionados.remove(faixa)
-            elif not ativa:
-                st.session_state.precos_selecionados.append(faixa)
-            st.rerun()
-    st.write("")
-    if st.button("Continuar para Temas e Localização ➡️", type="primary", use_container_width=True):
-        st.session_state.tela = "temas"
-        st.rerun()
-
-elif st.session_state.tela == "temas":
-    st.markdown("### 2. Selecione os temas e sua localização")
-    st.caption("Ordenamos por proximidade à referência escolhida (sem bloquear opções de outras áreas).")
-    ref_escolhida = st.selectbox("Onde você está (ou região em SP)?", list(REFERENCIAS_SP.keys()))
-    lat_user, lon_user, zona_alvo = REFERENCIAS_SP[ref_escolhida]
-    termo = st.text_input(
-        "Buscar por nome, bairro, Sesc, CEU, Fábrica ou atividade (opcional)",
-        value=st.session_state.termo_busca,
-        placeholder="Ex.: Sesc, Pompeia, Pinheiros, Itaquera, Casa Verde...",
-    )
-    raio_opcao = st.selectbox(
-        "Limite opcional de distância a partir da referência",
-        ["Sem limite de distância", "Até 5 km", "Até 10 km", "Até 15 km", "Até 25 km"],
-    )
-    mapa_raio = {
-        "Sem limite de distância": None,
-        "Até 5 km": 5.0,
-        "Até 10 km": 10.0,
-        "Até 15 km": 15.0,
-        "Até 25 km": 25.0,
-    }
-
-    st.markdown("**Temas (na ordem de exibição):**")
-    selecionados = []
-    for tema in TEMAS_PADRAO:
-        if st.checkbox(tema, value=tema in st.session_state.temas_selecionados, key=f"chk_tema_{tema}"):
-            selecionados.append(tema)
-
-    st.session_state.temas_selecionados = selecionados
-    st.session_state.coords_usuario = (lat_user, lon_user)
-    st.session_state.zona_alvo = zona_alvo
-    st.session_state.ref_nome = ref_escolhida
-    st.session_state.termo_busca = termo.strip()
-    st.session_state.raio_max_km = mapa_raio[raio_opcao]
-
-    c1, c2 = st.columns(2)
-    if c1.button("⬅️ Voltar", use_container_width=True):
-        st.session_state.tela = "precos"
-        st.rerun()
-    if c2.button("Buscar 🔍", type="primary", use_container_width=True):
-        if not selecionados:
-            st.warning("Selecione pelo menos um tema para buscar.")
-        else:
-            st.session_state.tela = "resultados"
-            st.rerun()
-
-elif st.session_state.tela == "detalhes":
-    loc = st.session_state.local_selecionado
-    if not loc:
-        st.session_state.tela = "resultados"
-        st.rerun()
-    badge_cls = "badge-gratis" if loc.get("faixa_preco") == "Evento Gratuito" else "badge-pago"
-    ancora_html = '<span class="badge-ancora">Ponto de referência</span>' if loc.get("ancora") else ""
-    endereco_txt = f" — {loc['endereco']}" if str(loc.get("endereco", "")).strip() else ""
-    horario_txt = str(loc.get("horario_funcionamento", "")).strip() or "Consulte horários vigentes da unidade"
-    eventos_txt = str(loc.get("tipos_eventos", "")).strip() or "Atividades culturais, lazer e convivência"
-    gratuidade_txt = str(loc.get("detalhes_gratuidade", "")).strip() or "Consulte condições de acesso"
-    transporte_txt = str(loc.get("transporte_proximo", "")).strip() or "Consulte linhas de transporte próximas"
-    dist_txt = f"{float(loc.get('distancia_km', 0.0)):.1f} km"
-
-    st.markdown(
-        f"""
-        <div class="painel-detalhe">
-          <span class="{badge_cls}">{loc.get('faixa_preco', '')}</span>{ancora_html}
-          <div style="font-size:1.25rem;font-weight:800;margin-top:8px;">{loc.get('nome', '')}</div>
-          <div style="font-size:0.88rem;color:#374151;margin-top:4px;">
-            📍 <b>{loc.get('bairro', '')}</b> ({loc.get('zona', '')}){endereco_txt} • <b>{dist_txt}</b>
-          </div>
-          <hr style="border:none;border-top:1px solid #DCFCE7;margin:12px 0;">
-          <div style="font-size:0.88rem;margin-bottom:8px;">
-            <b>🕒 Horário de abertura e fechamento:</b><br>{horario_txt}
-          </div>
-          <div style="font-size:0.88rem;margin-bottom:8px;">
-            <b>🎭 Tipo de eventos e atividades disponíveis:</b><br>{eventos_txt}
-          </div>
-          <div style="font-size:0.88rem;margin-bottom:8px;">
-            <b>🎟️ Regras de acesso / gratuidade:</b><br>{gratuidade_txt}
-          </div>
-          <div style="font-size:0.88rem;">
-            <b>🚇 Transporte próximo:</b><br>{transporte_txt}
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    link_mapa = str(loc.get("link_mapa", "")).strip()
-    if link_mapa.startswith("http"):
-        st.markdown(
-            f'<a href="{link_mapa}" target="_blank" class="btn-mapa-externo">🗺️ Abrir no Google Maps →</a>',
-            unsafe_allow_html=True,
-        )
-    if st.button("⬅️ Voltar para os resultados", use_container_width=True):
-        st.session_state.tela = "resultados"
-        st.rerun()
-
-else:
-    lat_user, lon_user = st.session_state.get("coords_usuario", (-23.5505, -46.6333))
-    zona_alvo = st.session_state.get("zona_alvo", None)
-    ref_nome = st.session_state.get("ref_nome", "Todas as regiões")
-    termo_busca = st.session_state.get("termo_busca", "")
-    raio_max_km = st.session_state.get("raio_max_km", None)
-
-    titulo_regiao = "Todas as regiões de SP" if ref_nome == "Todas as regiões" else f"Perto de {ref_nome}"
-    st.markdown(f"### 3. {titulo_regiao}")
-    st.caption(f"Faixas: {', '.join(st.session_state.precos_selecionados)}")
-    if termo_busca:
-        st.caption(f"Filtro por termo: **{termo_busca}**")
-
-    filtrado = df_atracoes[df_atracoes["faixa_preco"].isin(st.session_state.precos_selecionados)].copy()
-
-    if termo_busca:
-        termo_norm = normalizar_texto(termo_busca).strip()
-        if termo_norm:
-            campos_busca = (
-                filtrado["nome"].apply(normalizar_texto)
-                + " "
-                + filtrado["bairro"].apply(normalizar_texto)
-                + " "
-                + filtrado["endereco"].apply(normalizar_texto)
-                + " "
-                + filtrado["zona"].apply(normalizar_texto)
-                + " "
-                + filtrado["tipos_eventos"].apply(normalizar_texto)
-                + " "
-                + filtrado["transporte_proximo"].apply(normalizar_texto)
-            )
-            filtrado = filtrado[campos_busca.str.contains(re.escape(termo_norm), na=False)].copy()
-
-    filtrado["distancia_km"] = filtrado.apply(
-        lambda r: haversine_km(lat_user, lon_user, r["latitude"], r["longitude"]),
-        axis=1,
-    )
-
-    if raio_max_km is not None:
-        filtrado = filtrado[filtrado["distancia_km"] <= float(raio_max_km)].copy()
-
-    for tema in st.session_state.temas_selecionados:
-        st.markdown(f"#### 📌 {tema}")
-        df_tema = filtrado[filtrado["tema"] == tema].copy()
-        df_tema["_prioridade"] = df_tema["ancora"].apply(lambda x: 0 if bool(x) else 1)
-        df_tema = df_tema.sort_values(["_prioridade", "distancia_km", "nome"], ascending=[True, True, True])
-
-        if df_tema.empty:
-            st.info(f"Nenhuma opção de **{tema}** encontrada para esse filtro.")
-            continue
-
-        if zona_alvo and not (df_tema["zona"] == zona_alvo).any():
-            st.caption(f"Mostrando opções mais próximas fora da Zona {zona_alvo} para {tema}.")
-
-        for idx, (_, row) in enumerate(df_tema.iterrows()):
-            badge_cls = "badge-gratis" if row["faixa_preco"] == "Evento Gratuito" else "badge-pago"
-            ancora_html = '<span class="badge-ancora">Referência</span>' if row.get("ancora") else ""
-            endereco_txt = f" • {row['endereco']}" if str(row.get("endereco", "")).strip() else ""
-
-            st.markdown(
-                f"""
-                <div class="card-atracao">
-                  <span class="{badge_cls}">{row['faixa_preco']}</span>{ancora_html}
-                  <div style="font-size:1.05rem;font-weight:800;margin-top:6px;">{row['nome']}</div>
-                  <div style="font-size:0.86rem;color:#374151;margin-top:2px;">
-                    📍 {row['bairro']} ({row['zona']}){endereco_txt} • <b>{row['distancia_km']:.1f} km</b>
-                  </div>
-                  <div style="font-size:0.84rem;color:#4B5563;margin-top:4px;">
-                    🚇 {row['transporte_proximo']}
-                  </div>
-                  <div style="font-size:0.84rem;color:#14532D;margin-top:6px;">
-                    ℹ️ {row['detalhes_gratuidade']}
-                  </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-            if st.button(
-                "📋 Ver horários, eventos e mapa →",
-                key=f"btn_detalhe_{tema}_{row.get('id', idx)}_{idx}",
-                use_container_width=True,
-            ):
-                st.session_state.local_selecionado = row.to_dict()
-                st.session_state.tela = "detalhes"
-                st.rerun()
-            st.write("")
-
-    if st.button("🔄 Nova Busca", use_container_width=True):
-        st.session_state.tela = "precos"
-        st.rerun()
+      .tema-icone-svg {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        overflow: visible;
+      }
+      .t-bubble {
+        fill: #F0FDF4 !important;
+        stroke: #16A34A !important;
+        stroke-

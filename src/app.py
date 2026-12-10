@@ -72,88 +72,41 @@ REFERENCIAS_SP = {
     "Santo Amaro / Interlagos (Zona Sul)": (-23.6549, -46.7096, "Sul"),
 }
 
-COLUNAS_ATRACOES = [
-    "id",
-    "nome",
-    "tema",
-    "faixa_preco",
-    "endereco",
-    "bairro",
-    "zona",
-    "latitude",
-    "longitude",
-    "transporte_proximo",
-    "horario_funcionamento",
-    "tipos_eventos",
-    "detalhes_gratuidade",
-    "link_mapa",
-    "ancora",
-]
-
-REGISTROS_INICIAIS = [
-    # --- ZONA LESTE (TATUAPÉ / PENHA / BELÉM / ITAQUERA) ---
-    (101, "Parque Ceret", "Parques", "Evento Gratuito", "Rua Canuto de Abreu, s/n", "Jardim Anália Franco / Tatuapé", "Leste", -23.5611, -46.5586, "Metrô Carrão / Tatuapé + ônibus", "Diariamente (verifique horários vigentes)", "Caminhada, corrida, áreas verdes, quadras e lazer ao ar livre", "Entrada gratuita nas áreas abertas e pistas.", "https://maps.google.com/?q=-23.5611,-46.5586", True),
-    (102, "Parque do Carmo — Olavo Egydio Setúbal", "Parques", "Evento Gratuito", "Av. Afonso de Sampaio e Sousa, 951", "Itaquera", "Leste", -23.5744, -46.4636, "Metrô Corinthians-Itaquera + ônibus", "Diariamente (verifique horários vigentes)", "Trilhas, áreas arborizadas, caminhada, piquenique e lazer", "Entrada gratuita todos os dias.", "https://maps.google.com/?q=-23.5744,-46.4636", False),
-    (103, "Parque Ecológico do Tietê — Engenho Goulart", "Parques", "Evento Gratuito", "Rod. Parque, 8055", "Engenho Goulart / Penha", "Leste", -23.4958, -46.5178, "Estação Engenho Goulart (CPTM) / Metrô Penha", "Diariamente (verifique horários vigentes)", "Áreas de lazer, gramados, trilhas e piquenique", "Acesso gratuito às áreas de lazer e trilhas.", "https://maps.google.com/?q=-23.4958,-46.5178", False),
-    (104, "Fábrica de Cultura Parque Belém", "Teatro", "Evento Gratuito", "Av. Celso Garcia, 2231", "Belenzinho / Tatuapé", "Leste", -23.5389, -46.5972, "Metrô Belém / Tatuapé", "Conforme grade de cursos e eventos oficiais", "Teatro, música, dança, mostras e oficinas culturais", "Oficinas e apresentações gratuitas conforme agenda.", "https://maps.google.com/?q=-23.5389,-46.5972", True),
-    (105, "Teatro Flávio Império", "Teatro", "Evento Gratuito", "Rua Prof. Alves Pedroso, 600", "Cangaíba / Penha", "Leste", -23.5042, -46.5356, "Metrô Penha + ônibus / Estação USP Leste", "Conforme agenda de apresentações", "Teatro, música, cultura popular e dança", "Programação teatral gratuita ou acessível conforme agenda.", "https://maps.google.com/?q=-23.5042,-46.5356", False),
-    (106, "CEU Tatuapé / Casa de Cultura do Tatuapé", "Teatro", "Evento Gratuito", "Rua Iraguçu, 272", "Tatuapé", "Leste", -23.5415, -46.5665, "Metrô Tatuapé / Carrão", "Conforme programação cultural da unidade", "Teatro, oficinas culturais, saraus e atividades comunitárias", "Atividades culturais gratuitas conforme programação.", "https://maps.google.com/?q=-23.5415,-46.5665", True),
-    (107, "Spcine — CEU Carrão / Penha", "Cinema", "Evento Gratuito", "Rua Dr. Luiz Ayres, 446", "Vila Nhocuné / Penha", "Leste", -23.5425, -46.5136, "Metrô Penha / Carrão + ônibus", "Sessões conforme programação Circuito Spcine", "Exibições de cinema nacional, animações e mostras", "Exibições gratuitas de cinema conforme programação.", "https://maps.google.com/?q=-23.5425,-46.5136", False),
-    (108, "Sesc Belenzinho", "Exercício", "Evento Gratuito", "Rua Padre Adelino, 1000", "Belenzinho / Tatuapé", "Leste", -23.5436, -46.5964, "Metrô Belém", "Terça a domingo (confira horários das atividades)", "Práticas corporais, esportes, recreação e convivência", "Áreas de convivência e atividades livres conforme agenda.", "https://maps.google.com/?q=-23.5436,-46.5964", True),
-    (109, "Sesc Belenzinho — Teatro e Shows", "Teatro", "Evento Gratuito", "Rua Padre Adelino, 1000", "Belenzinho / Tatuapé", "Leste", -23.5436, -46.5964, "Metrô Belém", "Terça a domingo (conforme programação)", "Teatro, música, circo, dança e oficinas culturais", "Programação gratuita e ingressos populares conforme espetáculo.", "https://maps.google.com/?q=-23.5436,-46.5964", False),
-    (110, "Sesc Itaquera", "Parques", "Evento Gratuito", "Av. Fernando do Espírito Santo Alves de Araújo, s/n", "Itaquera", "Leste", -23.5419, -46.4631, "Metrô Corinthians-Itaquera + ônibus", "Quarta a domingo e feriados (consulte horários vigentes)", "Áreas verdes, trilhas, lazer ao ar livre, esportes e convivência", "Entrada gratuita nas áreas verdes e espaços abertos do parque.", "https://maps.google.com/?q=-23.5419,-46.4631", True),
-    (111, "Bom Prato — Unidade Penha", "Alimentação", "Preço Popular", "Praça Nossa Senhora da Penha, 59", "Penha", "Leste", -23.5339, -46.5442, "Metrô Penha", "Segunda a sexta (confira horários por refeição)", "Refeições completas a preço popular", "Refeições a custo popular (R$ 1 no almoço).", "https://maps.google.com/?q=-23.5339,-46.5442", False),
-    (112, "Bom Prato — Unidade Brás / Tatuapé", "Alimentação", "Preço Popular", "Rua Miller, 353", "Brás", "Leste", -23.5469, -46.6097, "Metrô Brás / Bresser-Mooca", "Segunda a sexta (confira horários por refeição)", "Refeições completas a preço popular", "Refeições a custo popular (R$ 1 no almoço).", "https://maps.google.com/?q=-23.5469,-46.6097", False),
-
-    # --- ZONA NORTE (SANTANA / TREMEMBÉ / CACHOEIRINHA / CASA VERDE / JAÇANÃ / BRASILÂNDIA) ---
-    (201, "Horto Florestal (Parque Estadual Alberto Löfgren)", "Parques", "Evento Gratuito", "Rua do Horto, 931", "Horto Florestal / Tremembé", "Norte", -23.4578, -46.6332, "Metrô Tucuruvi + ônibus", "Diariamente (consulte horários vigentes)", "Caminhada, trilhas, áreas verdes e lazer ao ar livre", "Entrada gratuita no parque; Núcleo Pedra Grande cobrado à parte.", "https://maps.google.com/?q=-23.4578,-46.6332", True),
-    (202, "Parque da Juventude", "Parques", "Evento Gratuito", "Av. Cruzeiro do Sul, 2630", "Santana / Carandiru", "Norte", -23.5050, -46.6258, "Metrô Carandiru", "Diariamente (sujeito a horários por setor)", "Áreas verdes, trilhas, quadras esportivas e convivência", "Acesso livre às áreas verdes, trilhas e quadras abertas.", "https://maps.google.com/?q=-23.5050,-46.6258", True),
-    (203, "Núcleo Pedra Grande — Parque Estadual da Cantareira", "Parques", "Preço Normal", "Rua do Horto, 1799", "Horto Florestal", "Norte", -23.4486, -46.6339, "Metrô Tucuruvi + ônibus até o Horto", "Dias e horários definidos pelo parque", "Trilhas na mata atlântica e mirante Pedra Grande", "Acesso pago (consulte tarifa vigente e regras de isenção).", "https://maps.google.com/?q=-23.4486,-46.6339", True),
-    (204, "Núcleo Águas Claras — Parque Estadual da Cantareira", "Parques", "Preço Popular", "Av. Coronel Sezefredo Fagundes, 19100", "Tremembé / Águas Claras", "Norte", -23.3842, -46.5978, "Terminal Tucuruvi + ônibus Águas Claras", "Dias e horários específicos do núcleo", "Trilhas em área de preservação e caminhada", "Unidade da Cantareira; confira ingresso e agendamento.", "https://maps.google.com/?q=-23.3842,-46.5978", False),
-    (205, "Fábrica de Cultura Vila Nova Cachoeirinha", "Teatro", "Evento Gratuito", "Rua Franklin do Amaral, 1575", "Vila Nova Cachoeirinha", "Norte", -23.4658, -46.6664, "Terminal Cachoeirinha / Metrô Santana + ônibus", "Ter/Qua 9h–21h; Qui/Sex 9h–19h; Sáb 10h–17h; Dom 12h–17h (fecha seg)", "Teatro, dança, música, shows, ateliês e biblioteca", "Acesso e programação culturais gratuitos; consulte vagas e agenda.", "https://maps.google.com/?q=-23.4658,-46.6664", True),
-    (206, "Fábrica de Cultura Brasilândia", "Teatro", "Evento Gratuito", "Av. General Penha Brasil, 2508", "Brasilândia", "Norte", -23.4572, -46.6939, "Metrô Santana / Lapa + ônibus Brasilândia", "Ter a Sex 9h–19h; Sáb 9h–17h (fecha dom e seg)", "Apresentações culturais, teatro, dança, música e biblioteca", "Programação cultural e cursos gratuitos conforme agenda.", "https://maps.google.com/?q=-23.4572,-46.6939", True),
-    (207, "CEU Jaçanã — Teatro e Cultura", "Teatro", "Evento Gratuito", "Rua Francisca Espósito Tonetti, 105", "Jaçanã", "Norte", -23.4656, -46.5889, "Terminal Tucuruvi + ônibus linha Jaçanã", "Segunda a segunda (conforme programação SME)", "Teatro, dança, música e oficinas culturais", "Atividades culturais abertas conforme programação da SME.", "https://maps.google.com/?q=-23.4656,-46.5889", True),
-    (208, "Spcine — CEU Jaçanã", "Cinema", "Evento Gratuito", "Rua Francisca Espósito Tonetti, 105", "Jaçanã", "Norte", -23.4656, -46.5889, "Terminal Tucuruvi + ônibus linha Jaçanã", "Sessões conforme programação Circuito Spcine", "Exibições de cinema nacional, animações e mostras", "Exibições gratuitas de cinema no CEU.", "https://maps.google.com/?q=-23.4656,-46.5889", True),
-    (209, "Sesc Santana", "Exercício", "Evento Gratuito", "Av. Luiz Dumont Villares, 579", "Santana", "Norte", -23.5056, -46.6283, "Metrô Santana", "Terça a domingo (confira horários de abertura)", "Práticas corporais, alongamento, recreação e esportes", "Áreas de convivência e atividades físicas livres.", "https://maps.google.com/?q=-23.5056,-46.6283", True),
-    (210, "Sesc Casa Verde", "Exercício", "Evento Gratuito", "Rua Castilho, 405", "Casa Verde", "Norte", -23.5042, -46.6542, "Metrô Santana / Barra Funda + ônibus", "Terça a domingo (confira horários das atividades)", "Práticas corporais, esportes, lazer e convivência", "Atividades livres e espaços de convivência gratuitos conforme agenda.", "https://maps.google.com/?q=-23.5042,-46.6542", True),
-    (211, "Sesc Casa Verde — Teatro e Cultura", "Teatro", "Evento Gratuito", "Rua Castilho, 405", "Casa Verde", "Norte", -23.5042, -46.6542, "Metrô Santana / Barra Funda + ônibus", "Terça a domingo (conforme programação)", "Teatro, música, dança, oficinas e cultura", "Atividades e apresentações gratuitas ou populares conforme agenda.", "https://maps.google.com/?q=-23.5042,-46.6542", False),
-    (212, "Bom Prato — Unidade Santana", "Alimentação", "Preço Popular", "Rua Dr. César, 1280", "Santana", "Norte", -23.4979, -46.6264, "Metrô Santana", "Segunda a sexta (confira horários por refeição)", "Refeições completas (café da manhã e almoço)", "Refeições a custo popular (R$ 1 no almoço).", "https://maps.google.com/?q=-23.4979,-46.6264", True),
-    (213, "Bom Prato — Unidade Tucuruvi", "Alimentação", "Preço Popular", "Av. Antônio Maria Laet, 100", "Tucuruvi", "Norte", -23.4797, -46.6033, "Metrô Tucuruvi", "Horários por refeição conforme operação", "Refeições a preço popular para o público geral", "Refeições a custo popular (R$ 1 no almoço).", "https://maps.google.com/?q=-23.4797,-46.6033", False),
-
-    # --- CENTRO (SÉ / REPÚBLICA / BOM RETIRO / BELA VISTA / CONSOLAÇÃO) ---
-    (301, "Parque da Luz", "Parques", "Evento Gratuito", "Praça da Luz, s/n", "Bom Retiro / Luz", "Centro", -23.5331, -46.6358, "Metrô Luz / Tiradentes", "Diariamente (consulte horários vigentes)", "Caminhada, áreas arborizadas, convivência e lazer", "Entrada gratuita nas áreas abertas.", "https://maps.google.com/?q=-23.5331,-46.6358", False),
-    (302, "Centro Cultural Banco do Brasil (CCBB SP) — Teatro e Exposições", "Teatro", "Evento Gratuito", "Rua Álvares Penteado, 112", "Centro Histórico", "Centro", -23.5475, -46.6347, "Metrô São Bento / Sé", "Seg e Qua a Dom, 9h às 20h (fecha terça)", "Peças teatrais, exposições de arte, música e cinema", "Programação geralmente gratuita (sujeita a retirada de ingresso).", "https://maps.google.com/?q=-23.5475,-46.6347", True),
-    (303, "Theatro Municipal de São Paulo", "Teatro", "Preço Popular", "Praça Ramos de Azevedo, s/n", "República", "Centro", -23.5453, -46.6386, "Metrô Anhangabaú / República", "Conforme programação de espetáculos e visitas", "Ópera, concertos, dança e visitas guiadas", "Apresentações abertas e ingressos populares.", "https://maps.google.com/?q=-23.5453,-46.6386", True),
-    (304, "Centro Cultural Banco do Brasil (CCBB SP) — Cinema", "Cinema", "Evento Gratuito", "Rua Álvares Penteado, 112", "Centro Histórico", "Centro", -23.5475, -46.6347, "Metrô São Bento / Sé", "Seg e Qua a Dom, 9h às 20h (fecha terça)", "Mostras de cinema, retrospectivas e debates", "Programação de cinema geralmente gratuita (retirada de ingresso).", "https://maps.google.com/?q=-23.5475,-46.6347", True),
-    (305, "Sesc 24 de Maio", "Teatro", "Evento Gratuito", "Rua 24 de Maio, 109", "República", "Centro", -23.5414, -46.6389, "Metrô República / São Bento", "Terça a domingo (conforme programação)", "Teatro, dança, música, exposições e convivência", "Espaços abertos e programação gratuita conforme agenda.", "https://maps.google.com/?q=-23.5414,-46.6389", True),
-    (306, "Sesc Carmo", "Teatro", "Evento Gratuito", "Rua do Carmo, 147", "Sé", "Centro", -23.5508, -46.6322, "Metrô Sé / Liberdade", "Conforme programação da unidade", "Teatro, música, debates, oficinas e cultura", "Programação cultural gratuita ou popular conforme agenda.", "https://maps.google.com/?q=-23.5508,-46.6322", False),
-    (307, "Sesc Bom Retiro", "Teatro", "Evento Gratuito", "Alameda Nothmann, 556", "Bom Retiro", "Centro", -23.5289, -46.6475, "Metrô Luz / Marechal Deodoro", "Terça a domingo (conforme programação)", "Teatro, música, dança, oficinas e cultura", "Atividades e apresentações culturais conforme agenda.", "https://maps.google.com/?q=-23.5289,-46.6475", False),
-    (308, "Sesc Avenida Paulista", "Teatro", "Evento Gratuito", "Av. Paulista, 119", "Bela Vista", "Centro", -23.5686, -46.6461, "Metrô Brigadeiro / Paraíso", "Terça a domingo (conforme programação)", "Teatro, música, artes cênicas, exposições e mirante", "Acesso e programação gratuitas ou populares conforme agenda.", "https://maps.google.com/?q=-23.5686,-46.6461", True),
-    (309, "Sesc 14 Bis", "Teatro", "Evento Gratuito", "Rua Dr. Luís Barreto, 46", "Bela Vista", "Centro", -23.5558, -46.6431, "Metrô Anhangabaú / Higienópolis-Mackenzie", "Conforme programação da unidade", "Teatro, artes cênicas e atividades culturais", "Programação cultural conforme agenda e retirada de ingressos.", "https://maps.google.com/?q=-23.5558,-46.6431", False),
-    (310, "Sesc Consolação", "Exercício", "Evento Gratuito", "Rua Dr. Vila Nova, 245", "Vila Buarque", "Centro", -23.5469, -46.6486, "Metrô Higienópolis-Mackenzie / República", "Terça a domingo (confira horários das atividades)", "Práticas corporais, esportes, cultura e convivência", "Atividades livres e espaços de convivência conforme agenda.", "https://maps.google.com/?q=-23.5469,-46.6486", False),
-    (311, "Bom Prato — Unidade 25 de Março", "Alimentação", "Preço Popular", "Rua 25 de Março, 166", "Centro", "Centro", -23.5435, -46.6315, "Metrô São Bento / Luz", "Horários por refeição conforme operação", "Refeições a preço popular na região central", "Refeições a custo popular (R$ 1 no almoço).", "https://maps.google.com/?q=-23.5435,-46.6315", True),
-    (312, "Mercado Municipal de São Paulo (Mercadão)", "Alimentação", "Preço Normal", "Rua da Cantareira, 306", "Centro Histórico", "Centro", -23.5419, -46.6292, "Metrô São Bento / Luz", "Seg a Sáb e Dom/feriados (consulte horários)", "Lanches, restaurantes e boxes de gastronomia", "Entrada gratuita para passeio; consumo pago no local.", "https://maps.google.com/?q=-23.5419,-46.6292", True),
-
-    # --- ZONA SUL (VILA MARIANA / IBIRAPUERA / IPIRANGA / SANTO AMARO / INTERLAGOS / CAMPO LIMPO) ---
-    (401, "Parque Ibirapuera", "Parques", "Evento Gratuito", "Av. Pedro Álvares Cabral, s/n", "Vila Mariana", "Sul", -23.5874, -46.6576, "Metrô Paraíso / AACD-Servidor", "Diariamente (verifique horários por portão)", "Caminhada, corrida, bicicleta e eventos abertos", "Entrada gratuita todos os dias nas áreas abertas.", "https://maps.google.com/?q=-23.5874,-46.6576", True),
-    (402, "Parque Severo Gomes", "Parques", "Evento Gratuito", "Rua Pires de Oliveira, 356", "Granja Julieta / Santo Amaro", "Sul", -23.6353, -46.7069, "Estação Granja Julieta (CPTM)", "Diariamente (consulte horários vigentes)", "Caminhada, áreas verdes, convivência e lazer", "Entrada gratuita nas áreas abertas.", "https://maps.google.com/?q=-23.6353,-46.7069", False),
-    (403, "Sesc Interlagos", "Parques", "Evento Gratuito", "Av. Manuel Alves Soares, 1100", "Parque Colonial / Interlagos", "Sul", -23.7042, -46.6978, "Estação Jurubatuba / Grajaú + ônibus", "Quarta a domingo e feriados (consulte horários vigentes)", "Áreas verdes, trilhas, lazer ao ar livre, esportes e convivência", "Entrada gratuita nas áreas verdes e espaços abertos da unidade.", "https://maps.google.com/?q=-23.7042,-46.6978", True),
-    (404, "Centro Cultural São Paulo (CCSP) — Salas de Teatro", "Teatro", "Evento Gratuito", "Rua Vergueiro, 1000", "Paraíso / Vila Mariana", "Sul", -23.5714, -46.6392, "Metrô Vergueiro", "Terça a domingo (conforme sala e espetáculo)", "Espetáculos teatrais, dança e música", "Peças com retirada gratuita de ingressos.", "https://maps.google.com/?q=-23.5714,-46.6392", True),
-    (405, "Sesc Ipiranga", "Teatro", "Evento Gratuito", "Rua Bom Pastor, 822", "Ipiranga", "Sul", -23.5919, -46.6064, "Metrô Sacomã / Alto do Ipiranga", "Terça a domingo (conforme programação)", "Teatro, música, dança, oficinas e convivência", "Programação cultural gratuita ou popular conforme agenda.", "https://maps.google.com/?q=-23.5919,-46.6064", True),
-    (406, "Sesc Santo Amaro", "Teatro", "Evento Gratuito", "Rua Amador Bueno, 505", "Santo Amaro", "Sul", -23.6531, -46.7058, "Estação Santo Amaro (Metrô/CPTM)", "Terça a domingo (conforme programação)", "Teatro, música, dança, oficinas e cultura", "Programação cultural gratuita ou popular conforme agenda.", "https://maps.google.com/?q=-23.6531,-46.7058", False),
-    (407, "Spcine — Sala Paulo Emílio (CCSP)", "Cinema", "Evento Gratuito", "Rua Vergueiro, 1000", "Paraíso / Vila Mariana", "Sul", -23.5714, -46.6392, "Metrô Vergueiro", "Terça a domingo (sessões CCSP/Spcine)", "Sessões de cinema, retrospectivas e documentários", "Sessões gratuitas mediante retirada de ingresso.", "https://maps.google.com/?q=-23.5714,-46.6392", False),
-    (408, "Sesc Vila Mariana", "Exercício", "Evento Gratuito", "Rua Pelotas, 141", "Vila Mariana", "Sul", -23.5822, -46.6406, "Metrô Ana Rosa / Vila Mariana", "Terça a domingo (confira horários das atividades)", "Práticas corporais, esportes, recreação e lazer", "Atividades livres e áreas de convivência conforme agenda.", "https://maps.google.com/?q=-23.5822,-46.6406", True),
-    (409, "Sesc Campo Limpo", "Exercício", "Evento Gratuito", "Rua Nossa Senhora do Bom Conselho, 120", "Campo Limpo", "Sul", -23.6278, -46.7647, "Metrô Campo Limpo", "Terça a domingo (confira horários das atividades)", "Práticas corporais, esportes, cultura e lazer comunitário", "Atividades livres e espaços de convivência conforme agenda.", "https://maps.google.com/?q=-23.6278,-46.7647", False),
-    (410, "Bom Prato — Unidade Santo Amaro", "Alimentação", "Preço Popular", "Rua Padre José de Anchieta, 211", "Santo Amaro", "Sul", -23.6533, -46.7075, "Estação Santo Amaro (Metrô/CPTM)", "Segunda a sexta (confira horários por refeição)", "Refeições completas a preço popular", "Refeições a custo popular (R$ 1 no almoço).", "https://maps.google.com/?q=-23.6533,-46.7075", False),
-
-    # --- ZONA OESTE (PINHEIROS / POMPEIA / CERQUEIRA CÉSAR / BUTANTÃ / LAPA) ---
-    (501, "Parque Villa-Lobos", "Parques", "Evento Gratuito", "Av. Prof. Fonseca Rodrigues, 2001", "Alto de Pinheiros", "Oeste", -23.5466, -46.7219, "Estação Villa-Lobos–Jaguaré (CPTM)", "Diariamente (consulte horários vigentes)", "Caminhada, corrida, bicicleta, gramados e lazer", "Entrada gratuita todos os dias.", "https://maps.google.com/?q=-23.5466,-46.7219", True),
-    (502, "Sesc Pinheiros", "Teatro", "Evento Gratuito", "Rua Paes Leme, 195", "Pinheiros", "Oeste", -23.5672, -46.7014, "Metrô / CPTM Pinheiros", "Terça a domingo (conforme programação)", "Teatro, shows, dança, exposições e práticas corporais", "Espaços abertos e programação gratuita ou popular conforme agenda.", "https://maps.google.com/?q=-23.5672,-46.7014", True),
-    (503, "Sesc Pompeia", "Teatro", "Evento Gratuito", "Rua Clélia, 93", "Água Branca / Pompeia", "Oeste", -23.5264, -46.6789, "Estação Água Branca (CPTM) / Barra Funda", "Terça a domingo (conforme programação)", "Teatro, shows, dança, exposições, esportes e convivência", "Espaços de convivência e programação gratuita ou popular conforme agenda.", "https://maps.google.com/?q=-23.5264,-46.6789", True),
-    (504, "CineSesc", "Cinema", "Preço Popular", "Rua Augusta, 2075", "Cerqueira César / Pinheiros", "Oeste", -23.5625, -46.6667, "Metrô Paulista / Consolação", "Terça a domingo (consulte grade de sessões)", "Cinema autoral, festivais e mostras internacionais", "Ingressos a preço popular para credenciados e público geral.", "https://maps.google.com/?q=-23.5625,-46.6667", True),
-    (505, "Spcine — CEU Butantã", "Cinema", "Evento Gratuito", "Av. Eng. Heitor Antônio Eiras Garcia, 1870", "Jardim Esmeralda / Butantã", "Oeste", -23.5742, -46.7361, "Metrô Butantã + ônibus", "Sessões conforme programação Circuito Spcine", "Mostras de cinema, longas e curtas", "Exibições gratuitas de cinema no CEU.", "https://maps.google.com/?q=-23.5742,-46.7361", False),
-    (506, "Parque Villa-Lobos (Pista de Caminhada e Corrida)", "Exercício", "Evento Gratuito", "Av. Prof. Fonseca Rodrigues, 2001", "Alto de Pinheiros", "Oeste", -23.5466, -46.7219, "Estação Villa-Lobos–Jaguaré (CPTM)", "Diariamente (consulte horários vigentes)", "Caminhada, corrida, alongamento e aparelhos ao ar livre", "Pistas e aparelhos de ginástica gratuitos.", "https://maps.google.com/?q=-23.5466,-46.7219", True),
-    (507, "Bom Prato — Unidade Lapa", "Alimentação", "Preço Popular", "Rua Guaicurus, 1241", "Lapa", "Oeste", -23.5247, -46.7019, "Estação Lapa (CPTM)", "Segunda a sexta (confira horários por refeição)", "Refeições completas a preço popular", "Refeições a custo popular (R$ 1 no almoço).", "https://maps.google.com/?q=-23.5247,-46.7019", False),
+FALLBACK_MINIMO = [
+    {
+        "id": 1,
+        "nome": "Parque Ibirapuera",
+        "tema": "Parques",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Av. Pedro Álvares Cabral, s/n",
+        "bairro": "Vila Mariana",
+        "zona": "Sul",
+        "latitude": -23.5874,
+        "longitude": -46.6576,
+        "transporte_proximo": "Metrô Paraíso / AACD-Servidor",
+        "horario_funcionamento": "Diariamente (verifique horários por portão)",
+        "tipos_eventos": "Caminhada, corrida, bicicleta e eventos abertos",
+        "detalhes_gratuidade": "Entrada gratuita todos os dias nas áreas abertas.",
+        "link_mapa": "https://maps.google.com/?q=-23.5874,-46.6576",
+        "ancora": True,
+    },
+    {
+        "id": 2,
+        "nome": "Sesc Belenzinho",
+        "tema": "Exercício",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Padre Adelino, 1000",
+        "bairro": "Belenzinho / Tatuapé",
+        "zona": "Leste",
+        "latitude": -23.5436,
+        "longitude": -46.5964,
+        "transporte_proximo": "Metrô Belém",
+        "horario_funcionamento": "Terça a domingo (confira horários das atividades)",
+        "tipos_eventos": "Práticas corporais, esportes, recreação e convivência",
+        "detalhes_gratuidade": "Áreas de convivência e atividades livres conforme agenda.",
+        "link_mapa": "https://maps.google.com/?q=-23.5436,-46.5964",
+        "ancora": True,
+    },
 ]
 
 
@@ -211,14 +164,8 @@ def mesclar_duplicatas(df: pd.DataFrame) -> pd.DataFrame:
 
 @st.cache_data
 def carregar_atracoes() -> pd.DataFrame:
-    df_base = pd.DataFrame(REGISTROS_INICIAIS, columns=COLUNAS_ATRACOES)
     csv_path = Path("data/seed_atracoes.csv")
-    if csv_path.exists():
-        df_csv = pd.read_csv(csv_path)
-        df = pd.concat([df_base, df_csv], ignore_index=True)
-    else:
-        df = df_base
-
+    df = pd.read_csv(csv_path) if csv_path.exists() else pd.DataFrame(FALLBACK_MINIMO)
     for col in [
         "endereco",
         "bairro",
@@ -336,87 +283,4 @@ svg { width: min(270px, 76vw); height: auto; overflow: visible; }
 <rect class='icon-line' x='-10' y='-7' width='20' height='16' rx='2' />
 <line class='icon-line' x1='-10' y1='-2' x2='10' y2='-2' />
 <line class='icon-line' x1='-5' y1='-7' x2='-2' y2='-2' />
-<line class='icon-line' x1='2' y1='-7' x2='5' y2='-2' />
-</g></g>
-<g transform='translate(342, 144)'><g class='icon-anim b5'>
-<circle class='bubble-circle' cx='0' cy='0' r='23' />
-<line class='icon-line' x1='-7' y1='0' x2='7' y2='0' />
-<rect class='icon-line' x='-10' y='-6' width='3.5' height='12' rx='1' />
-<line class='icon-line' x1='-13' y1='-3.5' x2='-13' y2='3.5' />
-<rect class='icon-line' x='6.5' y='-6' width='3.5' height='12' rx='1' />
-<line class='icon-line' x1='13' y1='-3.5' x2='13' y2='3.5' />
-</g></g>
-<path class='hand-outline' d='M 142 386 C 142 356, 136 330, 120 310 C 102 288, 76 266, 54 242 C 43 230, 46 212, 59 208 C 71 204, 83 212, 96 225 L 124 252 L 106 132 C 104 116, 124 112, 128 128 L 154 232 L 176 96 C 179 80, 200 80, 202 96 L 204 232 L 246 124 C 251 109, 270 114, 266 130 L 234 244 L 296 184 C 308 173, 323 185, 313 199 L 256 276 C 242 298, 236 336, 238 386 C 206 392, 174 392, 142 386 Z' />
-</svg>
-<div class='brand-title'>DiGratis <span>SP</span></div>
-<div class='brand-sub'>Cultura, lazer e esporte ao seu alcance</div>
-</div>
-</body>
-</html>"""
-    components.html(html_abertura, height=620)
-
-
-st.markdown(
-    """
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
-
-      :root, html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"], .main {
-        color-scheme: light only !important;
-        forced-color-adjust: none !important;
-        font-family: 'Plus Jakarta Sans', sans-serif !important;
-        background-color: #FFFFFF !important;
-        color: #14532D !important;
-      }
-
-      .block-container {
-        max-width: 430px !important;
-        min-height: 100vh;
-        margin: 0 auto !important;
-        padding: 1.1rem 1rem 2rem 1rem !important;
-        background-color: #FFFFFF !important;
-        color: #14532D !important;
-        box-shadow: 0 10px 30px rgba(20, 83, 45, 0.08);
-      }
-
-      @media (max-width: 480px) {
-        .block-container {
-          max-width: 100% !important;
-          box-shadow: none !important;
-          padding: 0.9rem 0.85rem 1.75rem 0.85rem !important;
-        }
-      }
-
-      .topo-marca {
-        font-size: 1.4rem;
-        font-weight: 800;
-        color: #15803D !important;
-        margin-bottom: 0.4rem;
-        padding-bottom: 0.4rem;
-      }
-      .topo-marca span {
-        background-color: #DCFCE7 !important;
-        color: #15803D !important;
-        padding: 2px 9px;
-        border-radius: 999px;
-        font-size: 0.92rem;
-        margin-left: 4px;
-      }
-
-      .tema-cabecalho {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-top: 14px;
-        margin-bottom: 10px;
-      }
-      .tema-icone-svg {
-        width: 34px;
-        height: 34px;
-        flex-shrink: 0;
-        overflow: visible;
-      }
-      .t-bubble {
-        fill: #F0FDF4 !important;
-        stroke: #16A34A !important;
-        stroke-
+<line class='icon-line' x1='2' y1='-7' x2='

@@ -72,9 +72,162 @@ REFERENCIAS_SP = {
     "Santo Amaro / Interlagos (Zona Sul)": (-23.6549, -46.7096, "Sul"),
 }
 
-FALLBACK_MINIMO = [
+BASE_INICIAL = [
     {
-        "id": 1,
+        "id": 101,
+        "nome": "Parque Ceret",
+        "tema": "Parques",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Canuto de Abreu, s/n",
+        "bairro": "Jardim Anália Franco / Tatuapé",
+        "zona": "Leste",
+        "latitude": -23.5611,
+        "longitude": -46.5586,
+        "transporte_proximo": "Metrô Carrão / Tatuapé + ônibus",
+        "horario_funcionamento": "Diariamente (verifique horários vigentes)",
+        "tipos_eventos": "Caminhada, corrida, áreas verdes, quadras e lazer ao ar livre",
+        "detalhes_gratuidade": "Entrada gratuita nas áreas abertas e pistas.",
+        "link_mapa": "https://maps.google.com/?q=-23.5611,-46.5586",
+        "ancora": True,
+    },
+    {
+        "id": 104,
+        "nome": "Fábrica de Cultura Parque Belém",
+        "tema": "Teatro",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Av. Celso Garcia, 2231",
+        "bairro": "Belenzinho / Tatuapé",
+        "zona": "Leste",
+        "latitude": -23.5389,
+        "longitude": -46.5972,
+        "transporte_proximo": "Metrô Belém / Tatuapé",
+        "horario_funcionamento": "Conforme grade de cursos e eventos oficiais",
+        "tipos_eventos": "Teatro, música, dança, mostras e oficinas culturais",
+        "detalhes_gratuidade": "Oficinas e apresentações gratuitas conforme agenda.",
+        "link_mapa": "https://maps.google.com/?q=-23.5389,-46.5972",
+        "ancora": True,
+    },
+    {
+        "id": 108,
+        "nome": "Sesc Belenzinho",
+        "tema": "Exercício",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Padre Adelino, 1000",
+        "bairro": "Belenzinho / Tatuapé",
+        "zona": "Leste",
+        "latitude": -23.5436,
+        "longitude": -46.5964,
+        "transporte_proximo": "Metrô Belém",
+        "horario_funcionamento": "Terça a domingo (confira horários das atividades)",
+        "tipos_eventos": "Práticas corporais, esportes, recreação e convivência",
+        "detalhes_gratuidade": "Áreas de convivência e atividades livres conforme agenda.",
+        "link_mapa": "https://maps.google.com/?q=-23.5436,-46.5964",
+        "ancora": True,
+    },
+    {
+        "id": 201,
+        "nome": "Horto Florestal (Parque Estadual Alberto Löfgren)",
+        "tema": "Parques",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua do Horto, 931",
+        "bairro": "Horto Florestal / Tremembé",
+        "zona": "Norte",
+        "latitude": -23.4578,
+        "longitude": -46.6332,
+        "transporte_proximo": "Metrô Tucuruvi + ônibus",
+        "horario_funcionamento": "Diariamente (consulte horários vigentes)",
+        "tipos_eventos": "Caminhada, trilhas, áreas verdes e lazer ao ar livre",
+        "detalhes_gratuidade": "Entrada gratuita no parque; Núcleo Pedra Grande cobrado à parte.",
+        "link_mapa": "https://maps.google.com/?q=-23.4578,-46.6332",
+        "ancora": True,
+    },
+    {
+        "id": 205,
+        "nome": "Fábrica de Cultura Vila Nova Cachoeirinha",
+        "tema": "Teatro",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Franklin do Amaral, 1575",
+        "bairro": "Vila Nova Cachoeirinha",
+        "zona": "Norte",
+        "latitude": -23.4658,
+        "longitude": -46.6664,
+        "transporte_proximo": "Terminal Cachoeirinha / Metrô Santana + ônibus",
+        "horario_funcionamento": "Ter/Qua 9h–21h; Qui/Sex 9h–19h; Sáb 10h–17h; Dom 12h–17h",
+        "tipos_eventos": "Teatro, dança, música, shows, ateliês e biblioteca",
+        "detalhes_gratuidade": "Acesso e programação culturais gratuitos; consulte vagas e agenda.",
+        "link_mapa": "https://maps.google.com/?q=-23.4658,-46.6664",
+        "ancora": True,
+    },
+    {
+        "id": 212,
+        "nome": "Bom Prato — Unidade Santana",
+        "tema": "Alimentação",
+        "faixa_preco": "Preço Popular",
+        "endereco": "Rua Dr. César, 1280",
+        "bairro": "Santana",
+        "zona": "Norte",
+        "latitude": -23.4979,
+        "longitude": -46.6264,
+        "transporte_proximo": "Metrô Santana",
+        "horario_funcionamento": "Segunda a sexta (confira horários por refeição)",
+        "tipos_eventos": "Refeições completas (café da manhã e almoço)",
+        "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço).",
+        "link_mapa": "https://maps.google.com/?q=-23.4979,-46.6264",
+        "ancora": True,
+    },
+    {
+        "id": 302,
+        "nome": "Centro Cultural Banco do Brasil (CCBB SP)",
+        "tema": "Teatro",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Álvares Penteado, 112",
+        "bairro": "Centro Histórico",
+        "zona": "Centro",
+        "latitude": -23.5475,
+        "longitude": -46.6347,
+        "transporte_proximo": "Metrô São Bento / Sé",
+        "horario_funcionamento": "Seg e Qua a Dom, 9h às 20h (fecha terça)",
+        "tipos_eventos": "Peças teatrais, exposições de arte, música e cinema",
+        "detalhes_gratuidade": "Programação geralmente gratuita (sujeita a retirada de ingresso).",
+        "link_mapa": "https://maps.google.com/?q=-23.5475,-46.6347",
+        "ancora": True,
+    },
+    {
+        "id": 304,
+        "nome": "Centro Cultural Banco do Brasil (CCBB SP) — Cinema",
+        "tema": "Cinema",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Álvares Penteado, 112",
+        "bairro": "Centro Histórico",
+        "zona": "Centro",
+        "latitude": -23.5475,
+        "longitude": -46.6347,
+        "transporte_proximo": "Metrô São Bento / Sé",
+        "horario_funcionamento": "Seg e Qua a Dom, 9h às 20h (fecha terça)",
+        "tipos_eventos": "Mostras de cinema, retrospectivas e debates",
+        "detalhes_gratuidade": "Programação de cinema geralmente gratuita (retirada de ingresso).",
+        "link_mapa": "https://maps.google.com/?q=-23.5475,-46.6347",
+        "ancora": True,
+    },
+    {
+        "id": 311,
+        "nome": "Bom Prato — Unidade 25 de Março",
+        "tema": "Alimentação",
+        "faixa_preco": "Preço Popular",
+        "endereco": "Rua 25 de Março, 166",
+        "bairro": "Centro",
+        "zona": "Centro",
+        "latitude": -23.5435,
+        "longitude": -46.6315,
+        "transporte_proximo": "Metrô São Bento / Luz",
+        "horario_funcionamento": "Horários por refeição conforme operação",
+        "tipos_eventos": "Refeições a preço popular na região central",
+        "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço).",
+        "link_mapa": "https://maps.google.com/?q=-23.5435,-46.6315",
+        "ancora": True,
+    },
+    {
+        "id": 401,
         "nome": "Parque Ibirapuera",
         "tema": "Parques",
         "faixa_preco": "Evento Gratuito",
@@ -91,20 +244,71 @@ FALLBACK_MINIMO = [
         "ancora": True,
     },
     {
-        "id": 2,
-        "nome": "Sesc Belenzinho",
-        "tema": "Exercício",
+        "id": 407,
+        "nome": "Spcine — Sala Paulo Emílio (CCSP)",
+        "tema": "Cinema",
         "faixa_preco": "Evento Gratuito",
-        "endereco": "Rua Padre Adelino, 1000",
-        "bairro": "Belenzinho / Tatuapé",
-        "zona": "Leste",
-        "latitude": -23.5436,
-        "longitude": -46.5964,
-        "transporte_proximo": "Metrô Belém",
-        "horario_funcionamento": "Terça a domingo (confira horários das atividades)",
-        "tipos_eventos": "Práticas corporais, esportes, recreação e convivência",
-        "detalhes_gratuidade": "Áreas de convivência e atividades livres conforme agenda.",
-        "link_mapa": "https://maps.google.com/?q=-23.5436,-46.5964",
+        "endereco": "Rua Vergueiro, 1000",
+        "bairro": "Paraíso / Vila Mariana",
+        "zona": "Sul",
+        "latitude": -23.5714,
+        "longitude": -46.6392,
+        "transporte_proximo": "Metrô Vergueiro",
+        "horario_funcionamento": "Terça a domingo (sessões CCSP/Spcine)",
+        "tipos_eventos": "Sessões de cinema, retrospectivas e documentários",
+        "detalhes_gratuidade": "Sessões gratuitas mediante retirada de ingresso.",
+        "link_mapa": "https://maps.google.com/?q=-23.5714,-46.6392",
+        "ancora": True,
+    },
+    {
+        "id": 501,
+        "nome": "Parque Villa-Lobos",
+        "tema": "Parques",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Av. Prof. Fonseca Rodrigues, 2001",
+        "bairro": "Alto de Pinheiros",
+        "zona": "Oeste",
+        "latitude": -23.5466,
+        "longitude": -46.7219,
+        "transporte_proximo": "Estação Villa-Lobos–Jaguaré (CPTM)",
+        "horario_funcionamento": "Diariamente (consulte horários vigentes)",
+        "tipos_eventos": "Caminhada, corrida, bicicleta, gramados e lazer",
+        "detalhes_gratuidade": "Entrada gratuita todos os dias.",
+        "link_mapa": "https://maps.google.com/?q=-23.5466,-46.7219",
+        "ancora": True,
+    },
+    {
+        "id": 503,
+        "nome": "Sesc Pompeia",
+        "tema": "Teatro",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Clélia, 93",
+        "bairro": "Água Branca / Pompeia",
+        "zona": "Oeste",
+        "latitude": -23.5264,
+        "longitude": -46.6789,
+        "transporte_proximo": "Estação Água Branca (CPTM) / Barra Funda",
+        "horario_funcionamento": "Terça a domingo (conforme programação)",
+        "tipos_eventos": "Teatro, shows, dança, exposições, esportes e convivência",
+        "detalhes_gratuidade": "Espaços de convivência e programação gratuita ou popular conforme agenda.",
+        "link_mapa": "https://maps.google.com/?q=-23.5264,-46.6789",
+        "ancora": True,
+    },
+    {
+        "id": 504,
+        "nome": "CineSesc",
+        "tema": "Cinema",
+        "faixa_preco": "Preço Popular",
+        "endereco": "Rua Augusta, 2075",
+        "bairro": "Cerqueira César / Pinheiros",
+        "zona": "Oeste",
+        "latitude": -23.5625,
+        "longitude": -46.6667,
+        "transporte_proximo": "Metrô Paulista / Consolação",
+        "horario_funcionamento": "Terça a domingo (consulte grade de sessões)",
+        "tipos_eventos": "Cinema autoral, festivais e mostras internacionais",
+        "detalhes_gratuidade": "Ingressos a preço popular para credenciados e público geral.",
+        "link_mapa": "https://maps.google.com/?q=-23.5625,-46.6667",
         "ancora": True,
     },
 ]
@@ -141,7 +345,12 @@ def mesclar_duplicatas(df: pd.DataFrame) -> pd.DataFrame:
             mesmo_nome = nome_norm and nome_norm == normalizar_texto(base_item.get("nome", ""))
             mesmo_end = end_norm and end_norm == normalizar_texto(base_item.get("endereco", ""))
             prox_km = None
-            if pd.notna(lat) and pd.notna(lon) and pd.notna(base_item.get("latitude")) and pd.notna(base_item.get("longitude")):
+            if (
+                pd.notna(lat)
+                and pd.notna(lon)
+                and pd.notna(base_item.get("latitude"))
+                and pd.notna(base_item.get("longitude"))
+            ):
                 prox_km = haversine_km(
                     float(lat),
                     float(lon),
@@ -156,7 +365,11 @@ def mesclar_duplicatas(df: pd.DataFrame) -> pd.DataFrame:
         else:
             existente = unicos[match_idx]
             for k, v in item.items():
-                if (pd.isna(existente.get(k)) or str(existente.get(k)).strip() == "") and pd.notna(v) and str(v).strip() != "":
+                if (
+                    (pd.isna(existente.get(k)) or str(existente.get(k)).strip() == "")
+                    and pd.notna(v)
+                    and str(v).strip() != ""
+                ):
                     existente[k] = v
             existente["ancora"] = bool(existente.get("ancora", False)) or bool(item.get("ancora", False))
     return pd.DataFrame(unicos)
@@ -164,8 +377,20 @@ def mesclar_duplicatas(df: pd.DataFrame) -> pd.DataFrame:
 
 @st.cache_data
 def carregar_atracoes() -> pd.DataFrame:
-    csv_path = Path("data/seed_atracoes.csv")
-    df = pd.read_csv(csv_path) if csv_path.exists() else pd.DataFrame(FALLBACK_MINIMO)
+    df = pd.DataFrame(BASE_INICIAL)
+    for caminho in [
+        Path("data/seed_atracoes.csv"),
+        Path(__file__).resolve().parent.parent / "data/seed_atracoes.csv",
+    ]:
+        if caminho.exists():
+            try:
+                df_csv = pd.read_csv(caminho)
+                colunas_minimas = {"latitude", "longitude", "tema", "faixa_preco", "nome"}
+                if not df_csv.empty and colunas_minimas.issubset(df_csv.columns):
+                    df = pd.concat([df, df_csv], ignore_index=True)
+            except Exception:
+                pass
+
     for col in [
         "endereco",
         "bairro",

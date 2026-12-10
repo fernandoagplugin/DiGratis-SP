@@ -1,4 +1,3 @@
-import json
 import math
 from pathlib import Path
 import re
@@ -73,64 +72,246 @@ REFERENCIAS_SP = {
     "Santo Amaro / Interlagos (Zona Sul)": (-23.6549, -46.7096, "Sul"),
 }
 
-DADOS_ATRACOES_JSON = """
-[
-  {"id": 101, "nome": "Parque Ceret", "tema": "Parques", "faixa_preco": "Evento Gratuito", "endereco": "Rua Canuto de Abreu, s/n", "bairro": "Jardim Anália Franco / Tatuapé", "zona": "Leste", "latitude": -23.5611, "longitude": -46.5586, "transporte_proximo": "Metrô Carrão / Tatuapé + ônibus", "horario_funcionamento": "Diariamente (verifique horários vigentes)", "tipos_eventos": "Caminhada, corrida, áreas verdes, quadras e lazer ao ar livre", "detalhes_gratuidade": "Entrada gratuita nas áreas abertas e pistas.", "link_mapa": "https://maps.google.com/?q=-23.5611,-46.5586", "ancora": true},
-  {"id": 102, "nome": "Parque do Carmo — Olavo Egydio Setúbal", "tema": "Parques", "faixa_preco": "Evento Gratuito", "endereco": "Av. Afonso de Sampaio e Sousa, 951", "bairro": "Itaquera", "zona": "Leste", "latitude": -23.5744, "longitude": -46.4636, "transporte_proximo": "Metrô Corinthians-Itaquera + ônibus", "horario_funcionamento": "Diariamente (verifique horários vigentes)", "tipos_eventos": "Trilhas, áreas arborizadas, caminhada, piquenique e lazer", "detalhes_gratuidade": "Entrada gratuita todos os dias.", "link_mapa": "https://maps.google.com/?q=-23.5744,-46.4636", "ancora": false},
-  {"id": 103, "nome": "Parque Ecológico do Tietê — Engenho Goulart", "tema": "Parques", "faixa_preco": "Evento Gratuito", "endereco": "Rod. Parque, 8055", "bairro": "Engenho Goulart / Penha", "zona": "Leste", "latitude": -23.4958, "longitude": -46.5178, "transporte_proximo": "Estação Engenho Goulart (CPTM) / Metrô Penha", "horario_funcionamento": "Diariamente (verifique horários vigentes)", "tipos_eventos": "Áreas de lazer, gramados, trilhas e piquenique", "detalhes_gratuidade": "Acesso gratuito às áreas de lazer e trilhas.", "link_mapa": "https://maps.google.com/?q=-23.4958,-46.5178", "ancora": false},
-  {"id": 104, "nome": "Fábrica de Cultura Parque Belém", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Av. Celso Garcia, 2231", "bairro": "Belenzinho / Tatuapé", "zona": "Leste", "latitude": -23.5389, "longitude": -46.5972, "transporte_proximo": "Metrô Belém / Tatuapé", "horario_funcionamento": "Conforme grade de cursos e eventos oficiais", "tipos_eventos": "Teatro, música, dança, mostras e oficinas culturais", "detalhes_gratuidade": "Oficinas e apresentações gratuitas conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5389,-46.5972", "ancora": true},
-  {"id": 105, "nome": "Teatro Flávio Império", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua Prof. Alves Pedroso, 600", "bairro": "Cangaíba / Penha", "zona": "Leste", "latitude": -23.5042, "longitude": -46.5356, "transporte_proximo": "Metrô Penha + ônibus / Estação USP Leste", "horario_funcionamento": "Conforme agenda de apresentações", "tipos_eventos": "Teatro, música, cultura popular e dança", "detalhes_gratuidade": "Programação teatral gratuita ou acessível conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5042,-46.5356", "ancora": false},
-  {"id": 106, "nome": "CEU Tatuapé / Casa de Cultura do Tatuapé", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua Iraguçu, 272", "bairro": "Tatuapé", "zona": "Leste", "latitude": -23.5415, "longitude": -46.5665, "transporte_proximo": "Metrô Tatuapé / Carrão", "horario_funcionamento": "Conforme programação cultural da unidade", "tipos_eventos": "Teatro, oficinas culturais, saraus e atividades comunitárias", "detalhes_gratuidade": "Atividades culturais gratuitas conforme programação.", "link_mapa": "https://maps.google.com/?q=-23.5415,-46.5665", "ancora": true},
-  {"id": 107, "nome": "Spcine — CEU Carrão / Penha", "tema": "Cinema", "faixa_preco": "Evento Gratuito", "endereco": "Rua Dr. Luiz Ayres, 446", "bairro": "Vila Nhocuné / Penha", "zona": "Leste", "latitude": -23.5425, "longitude": -46.5136, "transporte_proximo": "Metrô Penha / Carrão + ônibus", "horario_funcionamento": "Sessões conforme programação Circuito Spcine", "tipos_eventos": "Exibições de cinema nacional, animações e mostras", "detalhes_gratuidade": "Exibições gratuitas de cinema conforme programação.", "link_mapa": "https://maps.google.com/?q=-23.5425,-46.5136", "ancora": false},
-  {"id": 108, "nome": "Sesc Belenzinho", "tema": "Exercício", "faixa_preco": "Evento Gratuito", "endereco": "Rua Padre Adelino, 1000", "bairro": "Belenzinho / Tatuapé", "zona": "Leste", "latitude": -23.5436, "longitude": -46.5964, "transporte_proximo": "Metrô Belém", "horario_funcionamento": "Terça a domingo (confira horários das atividades)", "tipos_eventos": "Práticas corporais, esportes, recreação e convivência", "detalhes_gratuidade": "Áreas de convivência e atividades livres conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5436,-46.5964", "ancora": true},
-  {"id": 109, "nome": "Sesc Belenzinho — Teatro e Shows", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua Padre Adelino, 1000", "bairro": "Belenzinho / Tatuapé", "zona": "Leste", "latitude": -23.5436, "longitude": -46.5964, "transporte_proximo": "Metrô Belém", "horario_funcionamento": "Terça a domingo (conforme programação)", "tipos_eventos": "Teatro, música, circo, dança e oficinas culturais", "detalhes_gratuidade": "Programação gratuita e ingressos populares conforme espetáculo.", "link_mapa": "https://maps.google.com/?q=-23.5436,-46.5964", "ancora": false},
-  {"id": 110, "nome": "Sesc Itaquera", "tema": "Parques", "faixa_preco": "Evento Gratuito", "endereco": "Av. Fernando do Espírito Santo Alves de Araújo, s/n", "bairro": "Itaquera", "zona": "Leste", "latitude": -23.5419, "longitude": -46.4631, "transporte_proximo": "Metrô Corinthians-Itaquera + ônibus", "horario_funcionamento": "Quarta a domingo e feriados (consulte horários vigentes)", "tipos_eventos": "Áreas verdes, trilhas, lazer ao ar livre, esportes e convivência", "detalhes_gratuidade": "Entrada gratuita nas áreas verdes e espaços abertos do parque.", "link_mapa": "https://maps.google.com/?q=-23.5419,-46.4631", "ancora": true},
-  {"id": 111, "nome": "Bom Prato — Unidade Penha", "tema": "Alimentação", "faixa_preco": "Preço Popular", "endereco": "Praça Nossa Senhora da Penha, 59", "bairro": "Penha", "zona": "Leste", "latitude": -23.5339, "longitude": -46.5442, "transporte_proximo": "Metrô Penha", "horario_funcionamento": "Segunda a sexta (confira horários por refeição)", "tipos_eventos": "Refeições completas a preço popular", "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço).", "link_mapa": "https://maps.google.com/?q=-23.5339,-46.5442", "ancora": false},
-  {"id": 112, "nome": "Bom Prato — Unidade Brás / Tatuapé", "tema": "Alimentação", "faixa_preco": "Preço Popular", "endereco": "Rua Miller, 353", "bairro": "Brás", "zona": "Leste", "latitude": -23.5469, "longitude": -46.6097, "transporte_proximo": "Metrô Brás / Bresser-Mooca", "horario_funcionamento": "Segunda a sexta (confira horários por refeição)", "tipos_eventos": "Refeições completas a preço popular", "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço).", "link_mapa": "https://maps.google.com/?q=-23.5469,-46.6097", "ancora": false},
-  {"id": 201, "nome": "Horto Florestal (Parque Estadual Alberto Löfgren)", "tema": "Parques", "faixa_preco": "Evento Gratuito", "endereco": "Rua do Horto, 931", "bairro": "Horto Florestal / Tremembé", "zona": "Norte", "latitude": -23.4578, "longitude": -46.6332, "transporte_proximo": "Metrô Tucuruvi + ônibus", "horario_funcionamento": "Diariamente (consulte horários vigentes)", "tipos_eventos": "Caminhada, trilhas, áreas verdes e lazer ao ar livre", "detalhes_gratuidade": "Entrada gratuita no parque; Núcleo Pedra Grande cobrado à parte.", "link_mapa": "https://maps.google.com/?q=-23.4578,-46.6332", "ancora": true},
-  {"id": 202, "nome": "Parque da Juventude", "tema": "Parques", "faixa_preco": "Evento Gratuito", "endereco": "Av. Cruzeiro do Sul, 2630", "bairro": "Santana / Carandiru", "zona": "Norte", "latitude": -23.5050, "longitude": -46.6258, "transporte_proximo": "Metrô Carandiru", "horario_funcionamento": "Diariamente (sujeito a horários por setor)", "tipos_eventos": "Áreas verdes, trilhas, quadras esportivas e convivência", "detalhes_gratuidade": "Acesso livre às áreas verdes, trilhas e quadras abertas.", "link_mapa": "https://maps.google.com/?q=-23.5050,-46.6258", "ancora": true},
-  {"id": 203, "nome": "Núcleo Pedra Grande — Parque Estadual da Cantareira", "tema": "Parques", "faixa_preco": "Preço Normal", "endereco": "Rua do Horto, 1799", "bairro": "Horto Florestal", "zona": "Norte", "latitude": -23.4486, "longitude": -46.6339, "transporte_proximo": "Metrô Tucuruvi + ônibus até o Horto", "horario_funcionamento": "Dias e horários definidos pelo parque", "tipos_eventos": "Trilhas na mata atlântica e mirante Pedra Grande", "detalhes_gratuidade": "Acesso pago (consulte tarifa vigente e regras de isenção).", "link_mapa": "https://maps.google.com/?q=-23.4486,-46.6339", "ancora": true},
-  {"id": 204, "nome": "Núcleo Águas Claras — Parque Estadual da Cantareira", "tema": "Parques", "faixa_preco": "Preço Popular", "endereco": "Av. Coronel Sezefredo Fagundes, 19100", "bairro": "Tremembé / Águas Claras", "zona": "Norte", "latitude": -23.3842, "longitude": -46.5978, "transporte_proximo": "Terminal Tucuruvi + ônibus Águas Claras", "horario_funcionamento": "Dias e horários específicos do núcleo", "tipos_eventos": "Trilhas em área de preservação e caminhada", "detalhes_gratuidade": "Unidade da Cantareira; confira ingresso e agendamento.", "link_mapa": "https://maps.google.com/?q=-23.3842,-46.5978", "ancora": false},
-  {"id": 205, "nome": "Fábrica de Cultura Vila Nova Cachoeirinha", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua Franklin do Amaral, 1575", "bairro": "Vila Nova Cachoeirinha", "zona": "Norte", "latitude": -23.4658, "longitude": -46.6664, "transporte_proximo": "Terminal Cachoeirinha / Metrô Santana + ônibus", "horario_funcionamento": "Ter/Qua 9h–21h; Qui/Sex 9h–19h; Sáb 10h–17h; Dom 12h–17h (fecha seg)", "tipos_eventos": "Teatro, dança, música, shows, ateliês e biblioteca", "detalhes_gratuidade": "Acesso e programação culturais gratuitos; consulte vagas e agenda.", "link_mapa": "https://maps.google.com/?q=-23.4658,-46.6664", "ancora": true},
-  {"id": 206, "nome": "Fábrica de Cultura Brasilândia", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Av. General Penha Brasil, 2508", "bairro": "Brasilândia", "zona": "Norte", "latitude": -23.4572, "longitude": -46.6939, "transporte_proximo": "Metrô Santana / Lapa + ônibus Brasilândia", "horario_funcionamento": "Ter a Sex 9h–19h; Sáb 9h–17h (fecha dom e seg)", "tipos_eventos": "Apresentações culturais, teatro, dança, música e biblioteca", "detalhes_gratuidade": "Programação cultural e cursos gratuitos conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.4572,-46.6939", "ancora": true},
-  {"id": 207, "nome": "CEU Jaçanã — Teatro e Cultura", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua Francisca Espósito Tonetti, 105", "bairro": "Jaçanã", "zona": "Norte", "latitude": -23.4656, "longitude": -46.5889, "transporte_proximo": "Terminal Tucuruvi + ônibus linha Jaçanã", "horario_funcionamento": "Segunda a segunda (conforme programação SME)", "tipos_eventos": "Teatro, dança, música e oficinas culturais", "detalhes_gratuidade": "Atividades culturais abertas conforme programação da SME.", "link_mapa": "https://maps.google.com/?q=-23.4656,-46.5889", "ancora": true},
-  {"id": 208, "nome": "Spcine — CEU Jaçanã", "tema": "Cinema", "faixa_preco": "Evento Gratuito", "endereco": "Rua Francisca Espósito Tonetti, 105", "bairro": "Jaçanã", "zona": "Norte", "latitude": -23.4656, "longitude": -46.5889, "transporte_proximo": "Terminal Tucuruvi + ônibus linha Jaçanã", "horario_funcionamento": "Sessões conforme programação Circuito Spcine", "tipos_eventos": "Exibições de cinema nacional, animações e mostras", "detalhes_gratuidade": "Exibições gratuitas de cinema no CEU.", "link_mapa": "https://maps.google.com/?q=-23.4656,-46.5889", "ancora": true},
-  {"id": 209, "nome": "Sesc Santana", "tema": "Exercício", "faixa_preco": "Evento Gratuito", "endereco": "Av. Luiz Dumont Villares, 579", "bairro": "Santana", "zona": "Norte", "latitude": -23.5056, "longitude": -46.6283, "transporte_proximo": "Metrô Santana", "horario_funcionamento": "Terça a domingo (confira horários de abertura)", "tipos_eventos": "Práticas corporais, alongamento, recreação e esportes", "detalhes_gratuidade": "Áreas de convivência e atividades físicas livres.", "link_mapa": "https://maps.google.com/?q=-23.5056,-46.6283", "ancora": true},
-  {"id": 210, "nome": "Sesc Casa Verde", "tema": "Exercício", "faixa_preco": "Evento Gratuito", "endereco": "Rua Castilho, 405", "bairro": "Casa Verde", "zona": "Norte", "latitude": -23.5042, "longitude": -46.6542, "transporte_proximo": "Metrô Santana / Barra Funda + ônibus", "horario_funcionamento": "Terça a domingo (confira horários das atividades)", "tipos_eventos": "Práticas corporais, esportes, lazer e convivência", "detalhes_gratuidade": "Atividades livres e espaços de convivência gratuitos conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5042,-46.6542", "ancora": true},
-  {"id": 211, "nome": "Sesc Casa Verde — Teatro e Cultura", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua Castilho, 405", "bairro": "Casa Verde", "zona": "Norte", "latitude": -23.5042, "longitude": -46.6542, "transporte_proximo": "Metrô Santana / Barra Funda + ônibus", "horario_funcionamento": "Terça a domingo (conforme programação)", "tipos_eventos": "Teatro, música, dança, oficinas e cultura", "detalhes_gratuidade": "Atividades e apresentações gratuitas ou populares conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5042,-46.6542", "ancora": false},
-  {"id": 212, "nome": "Bom Prato — Unidade Santana", "tema": "Alimentação", "faixa_preco": "Preço Popular", "endereco": "Rua Dr. César, 1280", "bairro": "Santana", "zona": "Norte", "latitude": -23.4979, "longitude": -46.6264, "transporte_proximo": "Metrô Santana", "horario_funcionamento": "Segunda a sexta (confira horários por refeição)", "tipos_eventos": "Refeições completas (café da manhã e almoço)", "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço).", "link_mapa": "https://maps.google.com/?q=-23.4979,-46.6264", "ancora": true},
-  {"id": 213, "nome": "Bom Prato — Unidade Tucuruvi", "tema": "Alimentação", "faixa_preco": "Preço Popular", "endereco": "Av. Antônio Maria Laet, 100", "bairro": "Tucuruvi", "zona": "Norte", "latitude": -23.4797, "longitude": -46.6033, "transporte_proximo": "Metrô Tucuruvi", "horario_funcionamento": "Horários por refeição conforme operação", "tipos_eventos": "Refeições a preço popular para o público geral", "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço).", "link_mapa": "https://maps.google.com/?q=-23.4797,-46.6033", "ancora": false},
-  {"id": 301, "nome": "Parque da Luz", "tema": "Parques", "faixa_preco": "Evento Gratuito", "endereco": "Praça da Luz, s/n", "bairro": "Bom Retiro / Luz", "zona": "Centro", "latitude": -23.5331, "longitude": -46.6358, "transporte_proximo": "Metrô Luz / Tiradentes", "horario_funcionamento": "Diariamente (consulte horários vigentes)", "tipos_eventos": "Caminhada, áreas arborizadas, convivência e lazer", "detalhes_gratuidade": "Entrada gratuita nas áreas abertas.", "link_mapa": "https://maps.google.com/?q=-23.5331,-46.6358", "ancora": false},
-  {"id": 302, "nome": "Centro Cultural Banco do Brasil (CCBB SP) — Teatro e Exposições", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua Álvares Penteado, 112", "bairro": "Centro Histórico", "zona": "Centro", "latitude": -23.5475, "longitude": -46.6347, "transporte_proximo": "Metrô São Bento / Sé", "horario_funcionamento": "Seg e Qua a Dom, 9h às 20h (fecha terça)", "tipos_eventos": "Peças teatrais, exposições de arte, música e cinema", "detalhes_gratuidade": "Programação geralmente gratuita (sujeita a retirada de ingresso).", "link_mapa": "https://maps.google.com/?q=-23.5475,-46.6347", "ancora": true},
-  {"id": 303, "nome": "Theatro Municipal de São Paulo", "tema": "Teatro", "faixa_preco": "Preço Popular", "endereco": "Praça Ramos de Azevedo, s/n", "bairro": "República", "zona": "Centro", "latitude": -23.5453, "longitude": -46.6386, "transporte_proximo": "Metrô Anhangabaú / República", "horario_funcionamento": "Conforme programação de espetáculos e visitas", "tipos_eventos": "Ópera, concertos, dança e visitas guiadas", "detalhes_gratuidade": "Apresentações abertas e ingressos populares.", "link_mapa": "https://maps.google.com/?q=-23.5453,-46.6386", "ancora": true},
-  {"id": 304, "nome": "Centro Cultural Banco do Brasil (CCBB SP) — Cinema", "tema": "Cinema", "faixa_preco": "Evento Gratuito", "endereco": "Rua Álvares Penteado, 112", "bairro": "Centro Histórico", "zona": "Centro", "latitude": -23.5475, "longitude": -46.6347, "transporte_proximo": "Metrô São Bento / Sé", "horario_funcionamento": "Seg e Qua a Dom, 9h às 20h (fecha terça)", "tipos_eventos": "Mostras de cinema, retrospectivas e debates", "detalhes_gratuidade": "Programação de cinema geralmente gratuita (retirada de ingresso).", "link_mapa": "https://maps.google.com/?q=-23.5475,-46.6347", "ancora": true},
-  {"id": 305, "nome": "Sesc 24 de Maio", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua 24 de Maio, 109", "bairro": "República", "zona": "Centro", "latitude": -23.5414, "longitude": -46.6389, "transporte_proximo": "Metrô República / São Bento", "horario_funcionamento": "Terça a domingo (conforme programação)", "tipos_eventos": "Teatro, dança, música, exposições e convivência", "detalhes_gratuidade": "Espaços abertos e programação gratuita conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5414,-46.6389", "ancora": true},
-  {"id": 306, "nome": "Sesc Carmo", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua do Carmo, 147", "bairro": "Sé", "zona": "Centro", "latitude": -23.5508, "longitude": -46.6322, "transporte_proximo": "Metrô Sé / Liberdade", "horario_funcionamento": "Conforme programação da unidade", "tipos_eventos": "Teatro, música, debates, oficinas e cultura", "detalhes_gratuidade": "Programação cultural gratuita ou popular conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5508,-46.6322", "ancora": false},
-  {"id": 307, "nome": "Sesc Bom Retiro", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Alameda Nothmann, 556", "bairro": "Bom Retiro", "zona": "Centro", "latitude": -23.5289, "longitude": -46.6475, "transporte_proximo": "Metrô Luz / Marechal Deodoro", "horario_funcionamento": "Terça a domingo (conforme programação)", "tipos_eventos": "Teatro, música, dança, oficinas e cultura", "detalhes_gratuidade": "Atividades e apresentações culturais conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5289,-46.6475", "ancora": false},
-  {"id": 308, "nome": "Sesc Avenida Paulista", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Av. Paulista, 119", "bairro": "Bela Vista", "zona": "Centro", "latitude": -23.5686, "longitude": -46.6461, "transporte_proximo": "Metrô Brigadeiro / Paraíso", "horario_funcionamento": "Terça a domingo (conforme programação)", "tipos_eventos": "Teatro, música, artes cênicas, exposições e mirante", "detalhes_gratuidade": "Acesso e programação gratuitas ou populares conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5686,-46.6461", "ancora": true},
-  {"id": 309, "nome": "Sesc 14 Bis", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua Dr. Luís Barreto, 46", "bairro": "Bela Vista", "zona": "Centro", "latitude": -23.5558, "longitude": -46.6431, "transporte_proximo": "Metrô Anhangabaú / Higienópolis-Mackenzie", "horario_funcionamento": "Conforme programação da unidade", "tipos_eventos": "Teatro, artes cênicas e atividades culturais", "detalhes_gratuidade": "Programação cultural conforme agenda e retirada de ingressos.", "link_mapa": "https://maps.google.com/?q=-23.5558,-46.6431", "ancora": false},
-  {"id": 310, "nome": "Sesc Consolação", "tema": "Exercício", "faixa_preco": "Evento Gratuito", "endereco": "Rua Dr. Vila Nova, 245", "bairro": "Vila Buarque", "zona": "Centro", "latitude": -23.5469, "longitude": -46.6486, "transporte_proximo": "Metrô Higienópolis-Mackenzie / República", "horario_funcionamento": "Terça a domingo (confira horários das atividades)", "tipos_eventos": "Práticas corporais, esportes, cultura e convivência", "detalhes_gratuidade": "Atividades livres e espaços de convivência conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5469,-46.6486", "ancora": false},
-  {"id": 311, "nome": "Bom Prato — Unidade 25 de Março", "tema": "Alimentação", "faixa_preco": "Preço Popular", "endereco": "Rua 25 de Março, 166", "bairro": "Centro", "zona": "Centro", "latitude": -23.5435, "longitude": -46.6315, "transporte_proximo": "Metrô São Bento / Luz", "horario_funcionamento": "Horários por refeição conforme operação", "tipos_eventos": "Refeições a preço popular na região central", "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço).", "link_mapa": "https://maps.google.com/?q=-23.5435,-46.6315", "ancora": true},
-  {"id": 312, "nome": "Mercado Municipal de São Paulo (Mercadão)", "tema": "Alimentação", "faixa_preco": "Preço Normal", "endereco": "Rua da Cantareira, 306", "bairro": "Centro Histórico", "zona": "Centro", "latitude": -23.5419, "longitude": -46.6292, "transporte_proximo": "Metrô São Bento / Luz", "horario_funcionamento": "Seg a Sáb e Dom/feriados (consulte horários)", "tipos_eventos": "Lanches, restaurantes e boxes de gastronomia", "detalhes_gratuidade": "Entrada gratuita para passeio; consumo pago no local.", "link_mapa": "https://maps.google.com/?q=-23.5419,-46.6292", "ancora": true},
-  {"id": 401, "nome": "Parque Ibirapuera", "tema": "Parques", "faixa_preco": "Evento Gratuito", "endereco": "Av. Pedro Álvares Cabral, s/n", "bairro": "Vila Mariana", "zona": "Sul", "latitude": -23.5874, "longitude": -46.6576, "transporte_proximo": "Metrô Paraíso / AACD-Servidor", "horario_funcionamento": "Diariamente (verifique horários por portão)", "tipos_eventos": "Caminhada, corrida, bicicleta e eventos abertos", "detalhes_gratuidade": "Entrada gratuita todos os dias nas áreas abertas.", "link_mapa": "https://maps.google.com/?q=-23.5874,-46.6576", "ancora": true},
-  {"id": 402, "nome": "Parque Severo Gomes", "tema": "Parques", "faixa_preco": "Evento Gratuito", "endereco": "Rua Pires de Oliveira, 356", "bairro": "Granja Julieta / Santo Amaro", "zona": "Sul", "latitude": -23.6353, "longitude": -46.7069, "transporte_proximo": "Estação Granja Julieta (CPTM)", "horario_funcionamento": "Diariamente (consulte horários vigentes)", "tipos_eventos": "Caminhada, áreas verdes, convivência e lazer", "detalhes_gratuidade": "Entrada gratuita nas áreas abertas.", "link_mapa": "https://maps.google.com/?q=-23.6353,-46.7069", "ancora": false},
-  {"id": 403, "nome": "Sesc Interlagos", "tema": "Parques", "faixa_preco": "Evento Gratuito", "endereco": "Av. Manuel Alves Soares, 1100", "bairro": "Parque Colonial / Interlagos", "zona": "Sul", "latitude": -23.7042, "longitude": -46.6978, "transporte_proximo": "Estação Jurubatuba / Grajaú + ônibus", "horario_funcionamento": "Quarta a domingo e feriados (consulte horários vigentes)", "tipos_eventos": "Áreas verdes, trilhas, lazer ao ar livre, esportes e convivência", "detalhes_gratuidade": "Entrada gratuita nas áreas verdes e espaços abertos da unidade.", "link_mapa": "https://maps.google.com/?q=-23.7042,-46.6978", "ancora": true},
-  {"id": 404, "nome": "Centro Cultural São Paulo (CCSP) — Salas de Teatro", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua Vergueiro, 1000", "bairro": "Paraíso / Vila Mariana", "zona": "Sul", "latitude": -23.5714, "longitude": -46.6392, "transporte_proximo": "Metrô Vergueiro", "horario_funcionamento": "Terça a domingo (conforme sala e espetáculo)", "tipos_eventos": "Espetáculos teatrais, dança e música", "detalhes_gratuidade": "Peças com retirada gratuita de ingressos.", "link_mapa": "https://maps.google.com/?q=-23.5714,-46.6392", "ancora": true},
-  {"id": 405, "nome": "Sesc Ipiranga", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua Bom Pastor, 822", "bairro": "Ipiranga", "zona": "Sul", "latitude": -23.5919, "longitude": -46.6064, "transporte_proximo": "Metrô Sacomã / Alto do Ipiranga", "horario_funcionamento": "Terça a domingo (conforme programação)", "tipos_eventos": "Teatro, música, dança, oficinas e convivência", "detalhes_gratuidade": "Programação cultural gratuita ou popular conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5919,-46.6064", "ancora": true},
-  {"id": 406, "nome": "Sesc Santo Amaro", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua Amador Bueno, 505", "bairro": "Santo Amaro", "zona": "Sul", "latitude": -23.6531, "longitude": -46.7058, "transporte_proximo": "Estação Santo Amaro (Metrô/CPTM)", "horario_funcionamento": "Terça a domingo (conforme programação)", "tipos_eventos": "Teatro, música, dança, oficinas e cultura", "detalhes_gratuidade": "Programação cultural gratuita ou popular conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.6531,-46.7058", "ancora": false},
-  {"id": 407, "nome": "Spcine — Sala Paulo Emílio (CCSP)", "tema": "Cinema", "faixa_preco": "Evento Gratuito", "endereco": "Rua Vergueiro, 1000", "bairro": "Paraíso / Vila Mariana", "zona": "Sul", "latitude": -23.5714, "longitude": -46.6392, "transporte_proximo": "Metrô Vergueiro", "horario_funcionamento": "Terça a domingo (sessões CCSP/Spcine)", "tipos_eventos": "Sessões de cinema, retrospectivas e documentários", "detalhes_gratuidade": "Sessões gratuitas mediante retirada de ingresso.", "link_mapa": "https://maps.google.com/?q=-23.5714,-46.6392", "ancora": false},
-  {"id": 408, "nome": "Sesc Vila Mariana", "tema": "Exercício", "faixa_preco": "Evento Gratuito", "endereco": "Rua Pelotas, 141", "bairro": "Vila Mariana", "zona": "Sul", "latitude": -23.5822, "longitude": -46.6406, "transporte_proximo": "Metrô Ana Rosa / Vila Mariana", "horario_funcionamento": "Terça a domingo (confira horários das atividades)", "tipos_eventos": "Práticas corporais, esportes, recreação e lazer", "detalhes_gratuidade": "Atividades livres e áreas de convivência conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5822,-46.6406", "ancora": true},
-  {"id": 409, "nome": "Sesc Campo Limpo", "tema": "Exercício", "faixa_preco": "Evento Gratuito", "endereco": "Rua Nossa Senhora do Bom Conselho, 120", "bairro": "Campo Limpo", "zona": "Sul", "latitude": -23.6278, "longitude": -46.7647, "transporte_proximo": "Metrô Campo Limpo", "horario_funcionamento": "Terça a domingo (confira horários das atividades)", "tipos_eventos": "Práticas corporais, esportes, cultura e lazer comunitário", "detalhes_gratuidade": "Atividades livres e espaços de convivência conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.6278,-46.7647", "ancora": false},
-  {"id": 410, "nome": "Bom Prato — Unidade Santo Amaro", "tema": "Alimentação", "faixa_preco": "Preço Popular", "endereco": "Rua Padre José de Anchieta, 211", "bairro": "Santo Amaro", "zona": "Sul", "latitude": -23.6533, "longitude": -46.7075, "transporte_proximo": "Estação Santo Amaro (Metrô/CPTM)", "horario_funcionamento": "Segunda a sexta (confira horários por refeição)", "tipos_eventos": "Refeições completas a preço popular", "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço).", "link_mapa": "https://maps.google.com/?q=-23.6533,-46.7075", "ancora": false},
-  {"id": 501, "nome": "Parque Villa-Lobos", "tema": "Parques", "faixa_preco": "Evento Gratuito", "endereco": "Av. Prof. Fonseca Rodrigues, 2001", "bairro": "Alto de Pinheiros", "zona": "Oeste", "latitude": -23.5466, "longitude": -46.7219, "transporte_proximo": "Estação Villa-Lobos–Jaguaré (CPTM)", "horario_funcionamento": "Diariamente (consulte horários vigentes)", "tipos_eventos": "Caminhada, corrida, bicicleta, gramados e lazer", "detalhes_gratuidade": "Entrada gratuita todos os dias.", "link_mapa": "https://maps.google.com/?q=-23.5466,-46.7219", "ancora": true},
-  {"id": 502, "nome": "Sesc Pinheiros", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua Paes Leme, 195", "bairro": "Pinheiros", "zona": "Oeste", "latitude": -23.5672, "longitude": -46.7014, "transporte_proximo": "Metrô / CPTM Pinheiros", "horario_funcionamento": "Terça a domingo (conforme programação)", "tipos_eventos": "Teatro, shows, dança, exposições e práticas corporais", "detalhes_gratuidade": "Espaços abertos e programação gratuita ou popular conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5672,-46.7014", "ancora": true},
-  {"id": 503, "nome": "Sesc Pompeia", "tema": "Teatro", "faixa_preco": "Evento Gratuito", "endereco": "Rua Clélia, 93", "bairro": "Água Branca / Pompeia", "zona": "Oeste", "latitude": -23.5264, "longitude": -46.6789, "transporte_proximo": "Estação Água Branca (CPTM) / Barra Funda", "horario_funcionamento": "Terça a domingo (conforme programação)", "tipos_eventos": "Teatro, shows, dança, exposições, esportes e convivência", "detalhes_gratuidade": "Espaços de convivência e programação gratuita ou popular conforme agenda.", "link_mapa": "https://maps.google.com/?q=-23.5264,-46.6789", "ancora": true},
-  {"id": 504, "nome": "CineSesc", "tema": "Cinema", "faixa_preco": "Preço Popular", "endereco": "Rua Augusta, 2075", "bairro": "Cerqueira César / Pinheiros", "zona": "Oeste", "latitude": -23.5625, "longitude": -46.6667, "transporte_proximo": "Metrô Paulista / Consolação", "horario_funcionamento": "Terça a domingo (consulte grade de sessões)", "tipos_eventos": "Cinema autoral, festivais e mostras internacionais", "detalhes_gratuidade": "Ingressos a preço popular para credenciados e público geral.", "link_mapa": "https://maps.google.com/?q=-23.5625,-46.6667", "ancora": true},
-  {"id": 505, "nome": "Spcine — CEU Butantã", "tema": "Cinema", "faixa_preco": "Evento Gratuito", "endereco": "Av. Eng. Heitor Antônio Eiras Garcia, 1870", "bairro": "Jardim Esmeralda / Butantã", "zona": "Oeste", "latitude": -23.5742, "longitude": -46.7361, "transporte_proximo": "Metrô Butantã + ônibus", "horario_funcionamento": "Sessões conforme programação Circuito Spcine", "tipos_eventos": "Mostras de cinema, longas e curtas", "detalhes_gratuidade": "Exibições gratuitas de cinema no CEU.", "link_mapa": "https://maps.google.com/?q=-23.5742,-46.7361", "ancora": false},
-  {"id": 506, "nome": "Parque Villa-Lobos (Pista de Caminhada e Corrida)", "tema": "Exercício", "faixa_preco": "Evento Gratuito", "endereco": "Av. Prof. Fonseca Rodrigues, 2001", "bairro": "Alto de Pinheiros", "zona": "Oeste", "latitude": -23.5466, "longitude": -46.7219, "transporte_proximo": "Estação Villa-Lobos–Jaguaré (CPTM)", "horario_funcionamento": "Diariamente (consulte horários vigentes)", "tipos_eventos": "Caminhada, corrida, alongamento e aparelhos ao ar livre", "detalhes_gratuidade": "Pistas e aparelhos de ginástica gratuitos.", "link_mapa": "https://maps.google.com/?q=-23.5466,-46.7219", "ancora": true},
-  {"id": 507, "nome": "Bom Prato — Unidade Lapa", "tema": "Alimentação", "faixa_preco": "Preço Popular", "endereco": "Rua Guaicurus, 1241", "bairro": "Lapa", "zona": "Oeste", "latitude": -23.5247, "longitude": -46.7019, "transporte_proximo": "Estação Lapa (CPTM)", "horario_funcionamento": "Segunda a sexta (confira horários por refeição)", "tipos_eventos": "Refeições completas a preço popular", "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço).", "link_mapa": "https://maps.google.com/?q=-23.5247,-46.7019", "ancora": false}
+BASE_INICIAL = [
+    {
+        "id": 101,
+        "nome": "Parque Ceret",
+        "tema": "Parques",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Canuto de Abreu, s/n",
+        "bairro": "Jardim Anália Franco / Tatuapé",
+        "zona": "Leste",
+        "latitude": -23.5611,
+        "longitude": -46.5586,
+        "transporte_proximo": "Metrô Carrão / Tatuapé + ônibus",
+        "horario_funcionamento": "Diariamente (verifique horários vigentes)",
+        "tipos_eventos": "Caminhada, corrida, áreas verdes, quadras e lazer ao ar livre",
+        "detalhes_gratuidade": "Entrada gratuita nas áreas abertas e pistas.",
+        "link_mapa": "https://maps.google.com/?q=-23.5611,-46.5586",
+        "ancora": True,
+    },
+    {
+        "id": 104,
+        "nome": "Fábrica de Cultura Parque Belém",
+        "tema": "Teatro",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Av. Celso Garcia, 2231",
+        "bairro": "Belenzinho / Tatuapé",
+        "zona": "Leste",
+        "latitude": -23.5389,
+        "longitude": -46.5972,
+        "transporte_proximo": "Metrô Belém / Tatuapé",
+        "horario_funcionamento": "Conforme grade de cursos e eventos oficiais",
+        "tipos_eventos": "Teatro, música, dança, mostras e oficinas culturais",
+        "detalhes_gratuidade": "Oficinas e apresentações gratuitas conforme agenda.",
+        "link_mapa": "https://maps.google.com/?q=-23.5389,-46.5972",
+        "ancora": True,
+    },
+    {
+        "id": 108,
+        "nome": "Sesc Belenzinho",
+        "tema": "Exercício",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Padre Adelino, 1000",
+        "bairro": "Belenzinho / Tatuapé",
+        "zona": "Leste",
+        "latitude": -23.5436,
+        "longitude": -46.5964,
+        "transporte_proximo": "Metrô Belém",
+        "horario_funcionamento": "Terça a domingo (confira horários das atividades)",
+        "tipos_eventos": "Práticas corporais, esportes, recreação e convivência",
+        "detalhes_gratuidade": "Áreas de convivência e atividades livres conforme agenda.",
+        "link_mapa": "https://maps.google.com/?q=-23.5436,-46.5964",
+        "ancora": True,
+    },
+    {
+        "id": 201,
+        "nome": "Horto Florestal (Parque Estadual Alberto Löfgren)",
+        "tema": "Parques",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua do Horto, 931",
+        "bairro": "Horto Florestal / Tremembé",
+        "zona": "Norte",
+        "latitude": -23.4578,
+        "longitude": -46.6332,
+        "transporte_proximo": "Metrô Tucuruvi + ônibus",
+        "horario_funcionamento": "Diariamente (consulte horários vigentes)",
+        "tipos_eventos": "Caminhada, trilhas, áreas verdes e lazer ao ar livre",
+        "detalhes_gratuidade": "Entrada gratuita no parque; Núcleo Pedra Grande cobrado à parte.",
+        "link_mapa": "https://maps.google.com/?q=-23.4578,-46.6332",
+        "ancora": True,
+    },
+    {
+        "id": 205,
+        "nome": "Fábrica de Cultura Vila Nova Cachoeirinha",
+        "tema": "Teatro",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Franklin do Amaral, 1575",
+        "bairro": "Vila Nova Cachoeirinha",
+        "zona": "Norte",
+        "latitude": -23.4658,
+        "longitude": -46.6664,
+        "transporte_proximo": "Terminal Cachoeirinha / Metrô Santana + ônibus",
+        "horario_funcionamento": "Ter/Qua 9h–21h; Qui/Sex 9h–19h; Sáb 10h–17h; Dom 12h–17h",
+        "tipos_eventos": "Teatro, dança, música, shows, ateliês e biblioteca",
+        "detalhes_gratuidade": "Acesso e programação culturais gratuitos; consulte vagas e agenda.",
+        "link_mapa": "https://maps.google.com/?q=-23.4658,-46.6664",
+        "ancora": True,
+    },
+    {
+        "id": 212,
+        "nome": "Bom Prato — Unidade Santana",
+        "tema": "Alimentação",
+        "faixa_preco": "Preço Popular",
+        "endereco": "Rua Dr. César, 1280",
+        "bairro": "Santana",
+        "zona": "Norte",
+        "latitude": -23.4979,
+        "longitude": -46.6264,
+        "transporte_proximo": "Metrô Santana",
+        "horario_funcionamento": "Segunda a sexta (confira horários por refeição)",
+        "tipos_eventos": "Refeições completas (café da manhã e almoço)",
+        "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço).",
+        "link_mapa": "https://maps.google.com/?q=-23.4979,-46.6264",
+        "ancora": True,
+    },
+    {
+        "id": 302,
+        "nome": "Centro Cultural Banco do Brasil (CCBB SP)",
+        "tema": "Teatro",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Álvares Penteado, 112",
+        "bairro": "Centro Histórico",
+        "zona": "Centro",
+        "latitude": -23.5475,
+        "longitude": -46.6347,
+        "transporte_proximo": "Metrô São Bento / Sé",
+        "horario_funcionamento": "Seg e Qua a Dom, 9h às 20h (fecha terça)",
+        "tipos_eventos": "Peças teatrais, exposições de arte, música e cinema",
+        "detalhes_gratuidade": "Programação geralmente gratuita (sujeita a retirada de ingresso).",
+        "link_mapa": "https://maps.google.com/?q=-23.5475,-46.6347",
+        "ancora": True,
+    },
+    {
+        "id": 304,
+        "nome": "Centro Cultural Banco do Brasil (CCBB SP) — Cinema",
+        "tema": "Cinema",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Álvares Penteado, 112",
+        "bairro": "Centro Histórico",
+        "zona": "Centro",
+        "latitude": -23.5475,
+        "longitude": -46.6347,
+        "transporte_proximo": "Metrô São Bento / Sé",
+        "horario_funcionamento": "Seg e Qua a Dom, 9h às 20h (fecha terça)",
+        "tipos_eventos": "Mostras de cinema, retrospectivas e debates",
+        "detalhes_gratuidade": "Programação de cinema geralmente gratuita (retirada de ingresso).",
+        "link_mapa": "https://maps.google.com/?q=-23.5475,-46.6347",
+        "ancora": True,
+    },
+    {
+        "id": 311,
+        "nome": "Bom Prato — Unidade 25 de Março",
+        "tema": "Alimentação",
+        "faixa_preco": "Preço Popular",
+        "endereco": "Rua 25 de Março, 166",
+        "bairro": "Centro",
+        "zona": "Centro",
+        "latitude": -23.5435,
+        "longitude": -46.6315,
+        "transporte_proximo": "Metrô São Bento / Luz",
+        "horario_funcionamento": "Horários por refeição conforme operação",
+        "tipos_eventos": "Refeições a preço popular na região central",
+        "detalhes_gratuidade": "Refeições a custo popular (R$ 1 no almoço).",
+        "link_mapa": "https://maps.google.com/?q=-23.5435,-46.6315",
+        "ancora": True,
+    },
+    {
+        "id": 401,
+        "nome": "Parque Ibirapuera",
+        "tema": "Parques",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Av. Pedro Álvares Cabral, s/n",
+        "bairro": "Vila Mariana",
+        "zona": "Sul",
+        "latitude": -23.5874,
+        "longitude": -46.6576,
+        "transporte_proximo": "Metrô Paraíso / AACD-Servidor",
+        "horario_funcionamento": "Diariamente (verifique horários por portão)",
+        "tipos_eventos": "Caminhada, corrida, bicicleta e eventos abertos",
+        "detalhes_gratuidade": "Entrada gratuita todos os dias nas áreas abertas.",
+        "link_mapa": "https://maps.google.com/?q=-23.5874,-46.6576",
+        "ancora": True,
+    },
+    {
+        "id": 407,
+        "nome": "Spcine — Sala Paulo Emílio (CCSP)",
+        "tema": "Cinema",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Vergueiro, 1000",
+        "bairro": "Paraíso / Vila Mariana",
+        "zona": "Sul",
+        "latitude": -23.5714,
+        "longitude": -46.6392,
+        "transporte_proximo": "Metrô Vergueiro",
+        "horario_funcionamento": "Terça a domingo (sessões CCSP/Spcine)",
+        "tipos_eventos": "Sessões de cinema, retrospectivas e documentários",
+        "detalhes_gratuidade": "Sessões gratuitas mediante retirada de ingresso.",
+        "link_mapa": "https://maps.google.com/?q=-23.5714,-46.6392",
+        "ancora": True,
+    },
+    {
+        "id": 501,
+        "nome": "Parque Villa-Lobos",
+        "tema": "Parques",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Av. Prof. Fonseca Rodrigues, 2001",
+        "bairro": "Alto de Pinheiros",
+        "zona": "Oeste",
+        "latitude": -23.5466,
+        "longitude": -46.7219,
+        "transporte_proximo": "Estação Villa-Lobos–Jaguaré (CPTM)",
+        "horario_funcionamento": "Diariamente (consulte horários vigentes)",
+        "tipos_eventos": "Caminhada, corrida, bicicleta, gramados e lazer",
+        "detalhes_gratuidade": "Entrada gratuita todos os dias.",
+        "link_mapa": "https://maps.google.com/?q=-23.5466,-46.7219",
+        "ancora": True,
+    },
+    {
+        "id": 503,
+        "nome": "Sesc Pompeia",
+        "tema": "Teatro",
+        "faixa_preco": "Evento Gratuito",
+        "endereco": "Rua Clélia, 93",
+        "bairro": "Água Branca / Pompeia",
+        "zona": "Oeste",
+        "latitude": -23.5264,
+        "longitude": -46.6789,
+        "transporte_proximo": "Estação Água Branca (CPTM) / Barra Funda",
+        "horario_funcionamento": "Terça a domingo (conforme programação)",
+        "tipos_eventos": "Teatro, shows, dança, exposições, esportes e convivência",
+        "detalhes_gratuidade": "Espaços de convivência e programação gratuita ou popular conforme agenda.",
+        "link_mapa": "https://maps.google.com/?q=-23.5264,-46.6789",
+        "ancora": True,
+    },
+    {
+        "id": 504,
+        "nome": "CineSesc",
+        "tema": "Cinema",
+        "faixa_preco": "Preço Popular",
+        "endereco": "Rua Augusta, 2075",
+        "bairro": "Cerqueira César / Pinheiros",
+        "zona": "Oeste",
+        "latitude": -23.5625,
+        "longitude": -46.6667,
+        "transporte_proximo": "Metrô Paulista / Consolação",
+        "horario_funcionamento": "Terça a domingo (consulte grade de sessões)",
+        "tipos_eventos": "Cinema autoral, festivais e mostras internacionais",
+        "detalhes_gratuidade": "Ingressos a preço popular para credenciados e público geral.",
+        "link_mapa": "https://maps.google.com/?q=-23.5625,-46.6667",
+        "ancora": True,
+    },
 ]
-"""
 
 
 def normalizar_texto(texto: str) -> str:
@@ -184,7 +365,11 @@ def mesclar_duplicatas(df: pd.DataFrame) -> pd.DataFrame:
         else:
             existente = unicos[match_idx]
             for k, v in item.items():
-                if (pd.isna(existente.get(k)) or str(existente.get(k)).strip() == "") and pd.notna(v) and str(v).strip() != "":
+                if (
+                    (pd.isna(existente.get(k)) or str(existente.get(k)).strip() == "")
+                    and pd.notna(v)
+                    and str(v).strip() != ""
+                ):
                     existente[k] = v
             existente["ancora"] = bool(existente.get("ancora", False)) or bool(item.get("ancora", False))
     return pd.DataFrame(unicos)
@@ -192,12 +377,16 @@ def mesclar_duplicatas(df: pd.DataFrame) -> pd.DataFrame:
 
 @st.cache_data
 def carregar_atracoes() -> pd.DataFrame:
-    df = pd.DataFrame(json.loads(DADOS_ATRACOES_JSON))
-    for caminho in [Path("data/seed_atracoes.csv"), Path(__file__).resolve().parent.parent / "data/seed_atracoes.csv"]:
+    df = pd.DataFrame(BASE_INICIAL)
+    for caminho in [
+        Path("data/seed_atracoes.csv"),
+        Path(__file__).resolve().parent.parent / "data/seed_atracoes.csv",
+    ]:
         if caminho.exists():
             try:
                 df_csv = pd.read_csv(caminho)
-                if not df_csv.empty and {"latitude", "longitude", "tema", "faixa_preco"}.issubset(df_csv.columns):
+                colunas_minimas = {"latitude", "longitude", "tema", "faixa_preco", "nome"}
+                if not df_csv.empty and colunas_minimas.issubset(df_csv.columns):
                     df = pd.concat([df, df_csv], ignore_index=True)
             except Exception:
                 pass
@@ -358,408 +547,3 @@ st.markdown(
         margin: 0 auto !important;
         padding: 1.1rem 1rem 2rem 1rem !important;
         background-color: #FFFFFF !important;
-        color: #14532D !important;
-        box-shadow: 0 10px 30px rgba(20, 83, 45, 0.08);
-      }
-
-      @media (max-width: 480px) {
-        .block-container {
-          max-width: 100% !important;
-          box-shadow: none !important;
-          padding: 0.9rem 0.85rem 1.75rem 0.85rem !important;
-        }
-      }
-
-      .topo-marca {
-        font-size: 1.4rem;
-        font-weight: 800;
-        color: #15803D !important;
-        margin-bottom: 0.4rem;
-        padding-bottom: 0.4rem;
-      }
-      .topo-marca span {
-        background-color: #DCFCE7 !important;
-        color: #15803D !important;
-        padding: 2px 9px;
-        border-radius: 999px;
-        font-size: 0.92rem;
-        margin-left: 4px;
-      }
-
-      .tema-cabecalho {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-top: 14px;
-        margin-bottom: 10px;
-      }
-      .tema-icone-svg {
-        width: 34px;
-        height: 34px;
-        flex-shrink: 0;
-        overflow: visible;
-      }
-      .t-bubble {
-        fill: #F0FDF4 !important;
-        stroke: #16A34A !important;
-        stroke-width: 2.4 !important;
-      }
-      .t-line {
-        fill: none !important;
-        stroke: #15803D !important;
-        stroke-width: 2.2 !important;
-        stroke-linecap: round !important;
-        stroke-linejoin: round !important;
-      }
-      .tema-titulo {
-        font-size: 1.15rem;
-        font-weight: 800;
-        color: #14532D !important;
-        line-height: 1.2;
-      }
-
-      .stButton > button,
-      .stButton > button:link,
-      .stButton > button:visited {
-        background-color: #FFFFFF !important;
-        color: #14532D !important;
-        border: 1.5px solid #16A34A !important;
-        border-radius: 14px !important;
-        font-weight: 700 !important;
-        padding: 0.72rem 1rem !important;
-        min-height: 46px !important;
-        opacity: 1 !important;
-        forced-color-adjust: none !important;
-      }
-      .stButton > button:hover,
-      .stButton > button:focus,
-      .stButton > button:active {
-        background-color: #DCFCE7 !important;
-        color: #14532D !important;
-        border-color: #15803D !important;
-      }
-      .stButton > button p,
-      .stButton > button span,
-      .stButton > button div {
-        color: #14532D !important;
-      }
-
-      .stButton > button[kind="primary"] {
-        background-color: #15803D !important;
-        color: #FFFFFF !important;
-        border: 1.5px solid #15803D !important;
-      }
-      .stButton > button[kind="primary"]:hover,
-      .stButton > button[kind="primary"]:focus,
-      .stButton > button[kind="primary"]:active {
-        background-color: #166534 !important;
-        color: #FFFFFF !important;
-        border-color: #166534 !important;
-      }
-      .stButton > button[kind="primary"] p,
-      .stButton > button[kind="primary"] span,
-      .stButton > button[kind="primary"] div {
-        color: #FFFFFF !important;
-      }
-
-      .card-atracao {
-        background: #F8FAF9 !important;
-        border: 1px solid #BBF7D0 !important;
-        border-left: 5px solid #16A34A !important;
-        border-radius: 16px;
-        padding: 14px 15px;
-        margin-bottom: 8px;
-        color: #14532D !important;
-      }
-      .painel-detalhe {
-        background: #F8FAF9 !important;
-        border: 1px solid #BBF7D0 !important;
-        border-radius: 16px;
-        padding: 16px;
-        margin-bottom: 14px;
-        color: #14532D !important;
-      }
-      .badge-gratis {
-        display: inline-block;
-        background: #DCFCE7 !important;
-        color: #15803D !important;
-        font-size: 0.76rem;
-        font-weight: 700;
-        padding: 3px 10px;
-        border-radius: 999px;
-      }
-      .badge-pago {
-        display: inline-block;
-        background: #ECFDF5 !important;
-        color: #065F46 !important;
-        border: 1px solid #A7F3D0 !important;
-        font-size: 0.76rem;
-        font-weight: 700;
-        padding: 3px 10px;
-        border-radius: 999px;
-      }
-      .badge-ancora {
-        display: inline-block;
-        background: #FEF9C3 !important;
-        color: #854D0E !important;
-        font-size: 0.74rem;
-        font-weight: 700;
-        padding: 3px 9px;
-        border-radius: 999px;
-        margin-left: 6px;
-      }
-      .btn-mapa-externo {
-        display: block;
-        text-align: center;
-        background: #15803D !important;
-        color: #FFFFFF !important;
-        font-weight: 700;
-        text-decoration: none;
-        padding: 12px 14px;
-        border-radius: 14px;
-        margin-top: 8px;
-        margin-bottom: 10px;
-      }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-for k, v in {
-    "tela": "abertura",
-    "abertura_iniciada_em": time.monotonic(),
-    "precos_selecionados": ["Evento Gratuito"],
-    "temas_selecionados": ["Parques", "Teatro"],
-    "local_selecionado": None,
-    "termo_busca": "",
-    "raio_max_km": None,
-}.items():
-    if k not in st.session_state:
-        st.session_state[k] = v
-
-if st.session_state.tela == "abertura":
-    st.markdown(
-        """
-        <style>
-          header, [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer {
-            display: none !important;
-          }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
-    render_tela_abertura()
-    if st.button("Pular apresentação ➡️", use_container_width=True):
-        st.session_state.tela = "precos"
-        st.rerun()
-    restante = 8.0 - (time.monotonic() - st.session_state.abertura_iniciada_em)
-    if restante > 0:
-        time.sleep(restante)
-    st.session_state.tela = "precos"
-    st.rerun()
-
-st.markdown('<div class="topo-marca">DiGratis <span>SP</span></div>', unsafe_allow_html=True)
-df_atracoes = carregar_atracoes()
-
-if st.session_state.tela == "precos":
-    st.markdown("### 1. Escolha uma ou mais opções de valor")
-    st.caption("Você pode marcar 1, 2 ou todas as opções abaixo.")
-    for faixa in FAIXAS_PRECO:
-        ativa = faixa in st.session_state.precos_selecionados
-        label = f"✅ {faixa}" if ativa else f"○  {faixa}"
-        if st.button(label, key=f"btn_preco_{faixa}", use_container_width=True):
-            if ativa and len(st.session_state.precos_selecionados) > 1:
-                st.session_state.precos_selecionados.remove(faixa)
-            elif not ativa:
-                st.session_state.precos_selecionados.append(faixa)
-            st.rerun()
-    st.write("")
-    if st.button("Continuar para Temas e Localização ➡️", type="primary", use_container_width=True):
-        st.session_state.tela = "temas"
-        st.rerun()
-
-elif st.session_state.tela == "temas":
-    st.markdown("### 2. Selecione os temas e sua localização")
-    st.caption("Ordenamos por proximidade à referência escolhida (sem bloquear opções de outras áreas).")
-    ref_escolhida = st.selectbox("Onde você está (ou região em SP)?", list(REFERENCIAS_SP.keys()))
-    lat_user, lon_user, zona_alvo = REFERENCIAS_SP[ref_escolhida]
-    termo = st.text_input(
-        "Buscar por nome, bairro, Sesc, CEU, Fábrica ou atividade (opcional)",
-        value=st.session_state.termo_busca,
-        placeholder="Ex.: Sesc, Pompeia, Pinheiros, Itaquera, Casa Verde...",
-    )
-    raio_opcao = st.selectbox(
-        "Limite opcional de distância a partir da referência",
-        ["Sem limite de distância", "Até 5 km", "Até 10 km", "Até 15 km", "Até 25 km"],
-    )
-    mapa_raio = {
-        "Sem limite de distância": None,
-        "Até 5 km": 5.0,
-        "Até 10 km": 10.0,
-        "Até 15 km": 15.0,
-        "Até 25 km": 25.0,
-    }
-
-    st.markdown("**Temas (na ordem de exibição):**")
-    selecionados = []
-    for tema in TEMAS_PADRAO:
-        if st.checkbox(tema, value=tema in st.session_state.temas_selecionados, key=f"chk_tema_{tema}"):
-            selecionados.append(tema)
-
-    st.session_state.temas_selecionados = selecionados
-    st.session_state.coords_usuario = (lat_user, lon_user)
-    st.session_state.zona_alvo = zona_alvo
-    st.session_state.ref_nome = ref_escolhida
-    st.session_state.termo_busca = termo.strip()
-    st.session_state.raio_max_km = mapa_raio[raio_opcao]
-
-    c1, c2 = st.columns(2)
-    if c1.button("⬅️ Voltar", use_container_width=True):
-        st.session_state.tela = "precos"
-        st.rerun()
-    if c2.button("Buscar 🔍", type="primary", use_container_width=True):
-        if not selecionados:
-            st.warning("Selecione pelo menos um tema para buscar.")
-        else:
-            st.session_state.tela = "resultados"
-            st.rerun()
-
-elif st.session_state.tela == "detalhes":
-    loc = st.session_state.local_selecionado
-    if not loc:
-        st.session_state.tela = "resultados"
-        st.rerun()
-    badge_cls = "badge-gratis" if loc.get("faixa_preco") == "Evento Gratuito" else "badge-pago"
-    ancora_html = '<span class="badge-ancora">Ponto de referência</span>' if loc.get("ancora") else ""
-    endereco_txt = f" — {loc['endereco']}" if str(loc.get("endereco", "")).strip() else ""
-    horario_txt = str(loc.get("horario_funcionamento", "")).strip() or "Consulte horários vigentes da unidade"
-    eventos_txt = str(loc.get("tipos_eventos", "")).strip() or "Atividades culturais, lazer e convivência"
-    gratuidade_txt = str(loc.get("detalhes_gratuidade", "")).strip() or "Consulte condições de acesso"
-    transporte_txt = str(loc.get("transporte_proximo", "")).strip() or "Consulte linhas de transporte próximas"
-    dist_txt = f"{float(loc.get('distancia_km', 0.0)):.1f} km"
-
-    st.markdown(
-        f"""
-        <div class="painel-detalhe">
-          <span class="{badge_cls}">{loc.get('faixa_preco', '')}</span>{ancora_html}
-          <div style="font-size:1.25rem;font-weight:800;margin-top:8px;">{loc.get('nome', '')}</div>
-          <div style="font-size:0.88rem;color:#374151;margin-top:4px;">
-            📍 <b>{loc.get('bairro', '')}</b> ({loc.get('zona', '')}){endereco_txt} • <b>{dist_txt}</b>
-          </div>
-          <hr style="border:none;border-top:1px solid #DCFCE7;margin:12px 0;">
-          <div style="font-size:0.88rem;margin-bottom:8px;">
-            <b>🕒 Horário de abertura e fechamento:</b><br>{horario_txt}
-          </div>
-          <div style="font-size:0.88rem;margin-bottom:8px;">
-            <b>🎭 Tipo de eventos e atividades disponíveis:</b><br>{eventos_txt}
-          </div>
-          <div style="font-size:0.88rem;margin-bottom:8px;">
-            <b>🎟️ Regras de acesso / gratuidade:</b><br>{gratuidade_txt}
-          </div>
-          <div style="font-size:0.88rem;">
-            <b>🚇 Transporte próximo:</b><br>{transporte_txt}
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    link_mapa = str(loc.get("link_mapa", "")).strip()
-    if link_mapa.startswith("http"):
-        st.markdown(
-            f'<a href="{link_mapa}" target="_blank" class="btn-mapa-externo">🗺️ Abrir no Google Maps →</a>',
-            unsafe_allow_html=True,
-        )
-    if st.button("⬅️ Voltar para os resultados", use_container_width=True):
-        st.session_state.tela = "resultados"
-        st.rerun()
-
-else:
-    lat_user, lon_user = st.session_state.get("coords_usuario", (-23.5505, -46.6333))
-    zona_alvo = st.session_state.get("zona_alvo", None)
-    ref_nome = st.session_state.get("ref_nome", "Todas as regiões")
-    termo_busca = st.session_state.get("termo_busca", "")
-    raio_max_km = st.session_state.get("raio_max_km", None)
-
-    titulo_regiao = "Todas as regiões de SP" if ref_nome == "Todas as regiões" else f"Perto de {ref_nome}"
-    st.markdown(f"### 3. {titulo_regiao}")
-    st.caption(f"Faixas: {', '.join(st.session_state.precos_selecionados)}")
-    if termo_busca:
-        st.caption(f"Filtro por termo: **{termo_busca}**")
-
-    filtrado = df_atracoes[df_atracoes["faixa_preco"].isin(st.session_state.precos_selecionados)].copy()
-
-    if termo_busca:
-        termo_norm = normalizar_texto(termo_busca).strip()
-        if termo_norm:
-            campos_busca = (
-                filtrado["nome"].apply(normalizar_texto)
-                + " "
-                + filtrado["bairro"].apply(normalizar_texto)
-                + " "
-                + filtrado["endereco"].apply(normalizar_texto)
-                + " "
-                + filtrado["zona"].apply(normalizar_texto)
-                + " "
-                + filtrado["tipos_eventos"].apply(normalizar_texto)
-                + " "
-                + filtrado["transporte_proximo"].apply(normalizar_texto)
-            )
-            filtrado = filtrado[campos_busca.str.contains(re.escape(termo_norm), na=False)].copy()
-
-    filtrado["distancia_km"] = filtrado.apply(
-        lambda r: haversine_km(lat_user, lon_user, r["latitude"], r["longitude"]),
-        axis=1,
-    )
-
-    if raio_max_km is not None:
-        filtrado = filtrado[filtrado["distancia_km"] <= float(raio_max_km)].copy()
-
-    for tema in st.session_state.temas_selecionados:
-        render_cabecalho_tema(tema)
-        df_tema = filtrado[filtrado["tema"] == tema].copy()
-        df_tema["_prioridade"] = df_tema["ancora"].apply(lambda x: 0 if bool(x) else 1)
-        df_tema = df_tema.sort_values(["_prioridade", "distancia_km", "nome"], ascending=[True, True, True])
-
-        if df_tema.empty:
-            st.info(f"Nenhuma opção de **{tema}** encontrada para esse filtro.")
-            continue
-
-        if zona_alvo and not (df_tema["zona"] == zona_alvo).any():
-            st.caption(f"Mostrando opções mais próximas fora da Zona {zona_alvo} para {tema}.")
-
-        for idx, (_, row) in enumerate(df_tema.iterrows()):
-            badge_cls = "badge-gratis" if row["faixa_preco"] == "Evento Gratuito" else "badge-pago"
-            ancora_html = '<span class="badge-ancora">Referência</span>' if row.get("ancora") else ""
-            endereco_txt = f" • {row['endereco']}" if str(row.get("endereco", "")).strip() else ""
-
-            st.markdown(
-                f"""
-                <div class="card-atracao">
-                  <span class="{badge_cls}">{row['faixa_preco']}</span>{ancora_html}
-                  <div style="font-size:1.05rem;font-weight:800;margin-top:6px;">{row['nome']}</div>
-                  <div style="font-size:0.86rem;color:#374151;margin-top:2px;">
-                    📍 {row['bairro']} ({row['zona']}){endereco_txt} • <b>{row['distancia_km']:.1f} km</b>
-                  </div>
-                  <div style="font-size:0.84rem;color:#4B5563;margin-top:4px;">
-                    🚇 {row['transporte_proximo']}
-                  </div>
-                  <div style="font-size:0.84rem;color:#14532D;margin-top:6px;">
-                    ℹ️ {row['detalhes_gratuidade']}
-                  </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-            if st.button(
-                "📋 Ver horários, eventos e mapa →",
-                key=f"btn_detalhe_{tema}_{row.get('id', idx)}_{idx}",
-                use_container_width=True,
-            ):
-                st.session_state.local_selecionado = row.to_dict()
-                st.session_state.tela = "detalhes"
-                st.rerun()
-            st.write("")
-
-    if st.button("🔄 Nova Busca", use_container_width=True):
-        st.session_state.tela = "precos"
-        st.rerun()
